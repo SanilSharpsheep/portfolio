@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanil Apte Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a calm student-engineer site, every fact said once, short blurbs
+   IDEA the shop's parts shelf: each project a labelled bin with its part on show
+   PICTURE studio renders in graphite, steel and orange: medals in Recognition, one picture on every card; the CAD part opens in 3D
+   COLOUR white ground, black ink, safety orange accent
+   TYPE Barlow Condensed + Barlow
+   LAYOUT hero, recognition, four equal project cards in two rows, giving back, journey, contact
+   3D viewer = three.js (MIT). Icons = Lucide (ISC). Scroll line adapted from Magic UI (MIT).
+   Pictures p-*.webp are Blender renders. Orange is kept for the hero, the main button and what is active. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121416);--ink:light-dark(#121416,#eceff1);--mute:light-dark(#555c63,#a7aeb5);--soft:light-dark(#f2f3f5,#1c2024);--rule:light-dark(#d6dade,#30363c);--or:light-dark(#e2450e,#ff6a33);--tape:light-dark(#1f6fd6,#6aaeff);--tile:#15181b;--dk:#121416;--dkt:#eceff1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,4.6vw,56px);letter-spacing:-.015em}
+.sub{color:var(--mute);margin:10px 0 34px;max-width:60ch;font-size:18px;text-wrap:balance}
+p{margin:0 0 10px;max-width:66ch}
+a{color:var(--or)}
+.band{padding:clamp(52px,7.5vw,112px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.lu{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.lab{font-size:14px;font-weight:500;color:var(--mute)}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--or);color:#fff;padding:10px 16px;font-weight:600}
+.skip:focus{left:8px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="final">
+<a class="skip" href="#projects">Skip to projects</a>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:0 22px;min-height:56px}
+.nav b{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:23px;margin-right:auto}
+.nav b i{font-style:normal;color:var(--or)}
+.bar{position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--or);transform:scaleX(0);transform-origin:left}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:10px 0}
+.nav a{position:relative;white-space:nowrap;flex:none}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .22s}
+.nav a:hover::after,.nav a[aria-current]::after{transform:none}
+.nav a:hover,.nav a[aria-current]{color:var(--or)}
+@media(max-width:640px){.nav b{display:none}.nav .wrap{flex-wrap:nowrap;justify-content:space-between;gap:0 6px;overflow-x:auto;scrollbar-width:none;min-height:48px}.nav .wrap::-webkit-scrollbar{display:none}.nav a{font:600 clamp(15.5px,4.7vw,19px)/1.3 "Barlow Condensed",Barlow,sans-serif;padding:12px 0}}
+</style>
+<nav class="nav" aria-label="Main"><div class="wrap"><b>Sanil Apte<i>.</i></b><a href="#recognition">Recognition</a><a href="#projects">Projects</a><a href="#giving">Giving back</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div><span class="bar" id="bar" aria-hidden="true"></span></nav>
+
+<dialog class="d3" id="d3" aria-label="CNC mist cooler mount in 3D"><figure class="spin v3 off" id="v3">
+      <div class="stage" id="stage"><img src="spin-21.webp" width="840" height="700" alt="CAD model of the two-piece CNC mist cooler mount: a round clamp with bolt tabs and a nozzle holder" draggable="false"></div>
+      <figcaption>My CNC mist cooler mount<span><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.194 13.707 3.814 1.86-1.86 3.814" /><path d="M16.472 7.528A5 10 0 1 0 13 21.798" /><path d="M21.798 11A10 5 0 1 0 19 15.57" /></svg><i id="hint" style="font-style:normal">Drag to turn it, scroll or pinch to zoom</i></span></figcaption>
+      <div class="vb" id="vb" role="group" aria-label="3D view"></div>
+      <p class="note">Web version of the part, measured from my CAD, with bolts added to show how it clamps. <a href="https://cad.onshape.com/documents/2495c6846b57bb42c7925884/w/e667772c9ddb159224cef887/e/fd4507debb63b56a5632effd">Open the original in Onshape</a></p>
+    </figure><button type="button" class="x3" id="x3"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Close</button></dialog>
+<div id="home">
+<style>
+.top{background:var(--bg)}
+.hero h1{margin-bottom:clamp(24px,3.4vw,44px)}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px clamp(32px,7vw,110px);align-items:end}
+.top{padding-block:clamp(36px,5vw,72px)}
+.hero h1{font-size:clamp(38px,11.3vw,136px);line-height:.94;letter-spacing:-.022em}
+.where{color:var(--mute);font-weight:500;margin:12px 0 16px}
+.hi{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:clamp(22px,2.4vw,28px);font-weight:600;margin:0 0 8px}
+.hero .lede{font-size:clamp(17px,1.7vw,20px);margin:0;max-width:64ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hrow .btns{margin:0}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:3px;font:600 16px Barlow,sans-serif;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.pri{background:var(--or);border-color:var(--or);color:light-dark(#fff,#121416)}
+.btn{transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px -8px color-mix(in srgb,var(--ink) 60%,transparent)}
+.btn .lu{transition:transform .18s}
+.btn:hover .lu.r{transform:translateX(4px)}
+.btn:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.spin{margin:0;border-radius:6px;background:#ff6a33;color:#121416;overflow:hidden;position:relative}
+.stage{position:relative;aspect-ratio:6/5;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin:18px 14px 0}
+.stage:active{cursor:grabbing}
+.stage:focus-visible{outline:3px solid #121416;outline-offset:-3px}
+.stage::before{transition:opacity .2s;opacity:var(--sh,1)}
+.v3{display:flex;flex-direction:column}
+.vb{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.vb button{appearance:none;min-height:40px;padding:0 12px;border:1.5px solid #121416;border-radius:3px;background:transparent;color:#121416;font:600 14.5px Barlow,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.vb button:hover{background:rgb(255 255 255/.28)}
+.vb button[aria-pressed=true]{background:#121416;color:#fff}
+.vb button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.vb button{flex:1 0 auto;justify-content:center}
+@media(min-width:900px){.d3 .vb button{flex:none}}
+@media(max-width:560px){.vb button{padding:0 8px;font-size:14px;gap:5px}.vb{gap:5px}}
+.v3.off .vb,.v3.off figcaption span{display:none}
+.v3.off .stage img{object-fit:contain}
+.x3{position:absolute;top:12px;right:12px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:7px;border:1.5px solid #121416;border-radius:3px;background:#ff6a33;color:#121416;font:600 15px Barlow,sans-serif;cursor:pointer}
+.x3:hover{background:#ff8a5c}
+.im img.o3{cursor:pointer}
+.v3 .note{display:none}
+dialog.d3{width:min(1200px,96vw);height:min(860px,94dvh);max-width:none;max-height:none;padding:0;border:0;border-radius:6px;background:#ff6a33;color:#121416;overflow:hidden}
+dialog.d3::backdrop{background:rgb(10 12 14/.78)}
+.d3 .v3{height:100%;border-radius:0}
+.d3 .stage{flex:1;aspect-ratio:auto;margin:0;touch-action:none}
+.d3 .stage::before{display:none}
+.d3 figcaption{padding:14px 18px 8px;font-size:18px}
+.d3 .vb{padding:0 18px 12px}
+.d3 .note{display:block;padding:0 18px 14px;font-size:14px;margin:0;max-width:none}
+.d3 .note a{color:inherit;font-weight:600}
+.stage::before{content:"";position:absolute;left:12%;right:12%;bottom:3%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgb(60 15 0/.42),transparent)}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spin figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:10px 16px 13px;font-weight:600;font-size:15px}
+.spin figcaption span{display:inline-flex;align-items:center;gap:7px;font-weight:500}
+@media(max-width:760px){.hrow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+  <div class="wrap hero">
+    <div>
+      <p class="hi">Hi, I'm Sanil Apte.</p>
+      <h1>Precision in the shop.<br>Patience on the court.</h1>
+      <div class="hrow"><p class="lede">I'm a junior at Jordan High School in Fulshear, Texas, and Manufacturing Lead for FRC Team 8576. I cut robot parts on our CNC router, design in CAD, and made a game that teaches kids how a robot can help in a flood. I also coach young tennis players.</p>
+      <div class="btns"><a class="btn pri" href="#projects">See my projects<svg class="lu r" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn" href="#contact"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Let's talk</a></div></div>
+    </div>
+  </div>
+</header>
+
+
+<style>
+.rec{background:var(--dk);color:var(--dkt)}
+.rg2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,7vw,110px);margin-top:clamp(24px,3.5vw,44px)}
+.rh{font:500 15px Barlow,sans-serif;letter-spacing:0;color:color-mix(in srgb,var(--dkt) 66%,transparent);margin-bottom:14px}
+.aw{list-style:none;margin:0;padding:0;--ln:color-mix(in srgb,var(--dkt) 20%,transparent)}
+.aw li{padding:15px 0;border-top:1px solid var(--ln)}
+.aw li:last-child{border-bottom:1px solid var(--ln)}
+.aw b{display:block;font-weight:600;font-size:18px;color:#fff}
+.aw span{font-size:15px;color:color-mix(in srgb,var(--dkt) 66%,transparent)}
+.aw.me1 li{padding:clamp(20px,2.6vw,30px) 0}
+.aw.me1 b{font:600 clamp(30px,3.7vw,46px)/1.04 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;margin-bottom:8px}
+.aw.me1 span{font-size:17px}
+.me1 li{display:grid;grid-template-columns:clamp(84px,11vw,136px) minmax(0,1fr);gap:clamp(16px,2.4vw,30px);align-items:center}
+.me1 img{width:100%;height:auto;display:block}
+.th{display:grid;grid-template-columns:clamp(62px,6.4vw,80px) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:22px}
+.th img{width:100%;height:auto;display:block}
+.th h3{font-size:clamp(28px,2.9vw,36px);color:#fff;margin-bottom:6px}
+.th span{display:block;font-size:15px;color:color-mix(in srgb,var(--dkt) 66%,transparent)}
+.tm li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 18px}
+.mypart{font-size:15px;margin-top:18px;color:color-mix(in srgb,var(--dkt) 78%,transparent)}
+.mypart b{color:#fff}
+.lgn{font-size:14px;margin-top:14px;color:color-mix(in srgb,var(--dkt) 66%,transparent)}
+@media(max-width:700px){.rg2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band rec" id="recognition">
+  <div class="wrap">
+    <h2 style="color:#fff">Recognition</h2>
+    <div class="rg2">
+      <div>
+        <h3 class="rh">Personal honors</h3>
+        <ul class="aw me1">
+          <li><img src="m-rocket.webp" alt="" width="320" height="320"><div><b>NASA Texas Aerospace Scholars</b><span>Junior Experience, accepted <i style="font-style:normal;white-space:nowrap">2026–27</i></span></div></li>
+          <li><img src="logo-maa.svg" width="300" height="92" alt="Mathematical Association of America logo"><div><b>AIME qualifier</b><span>American Invitational Mathematics Examination</span></div></li>
+        </ul>
+        <p class="lgn">The logo belongs to the Mathematical Association of America, which does not endorse this page.</p>
+      </div>
+      <div>
+        <div class="th"><img src="gwr-logo.webp" width="265" height="380" alt="Golden Warriors Robotics logo"><div><h3>8576 team results</h3><span>Golden Warriors Robotics</span><span>FIRST Robotics Competition, 2026</span></div></div>
+        <ul class="aw tm">
+          <li><b>Team Sustainability Award</b></li>
+          <li><b>Gracious Professionalism Award</b><span>Texas State Championship</span></li>
+          <li><b>Alliance Captain</b><span>Space City</span></li>
+        </ul>
+        <p class="mypart"><b>My part:</b> as Manufacturing Deputy that season, I machined most of the panels for our robot, Prospector v1 and v2.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.proj{background:var(--soft)}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(34px,4.4vw,60px) clamp(18px,2.4vw,32px)}
+.pc{display:flex;flex-direction:column}
+.im{aspect-ratio:8/5;position:relative;background:var(--tile);border-radius:8px;overflow:hidden}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .im img{transform:scale(1.045)}
+.pc .tx{padding:18px 0 0;display:flex;flex-direction:column;flex:1}
+.pc h3{font-size:clamp(24px,2.4vw,29px);margin:3px 0 9px}
+.pc p{font-size:16px;margin:0;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.go{margin-top:auto;padding-top:14px;font-weight:600;font-size:15.5px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.go:empty{display:none}
+.go a,.go button,.pc p a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--or)}
+.go a:hover,.go button:hover,.pc p a:hover{color:var(--or)}
+.go a,.go button{min-height:32px;display:inline-flex;align-items:center}
+.go button{appearance:none;border:0;background:none;padding:0;font:inherit;cursor:pointer}
+.go button[hidden]{display:none}
+.strip{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip>div{flex:0 0 100%;position:relative;scroll-snap-align:start;overflow:hidden}
+.dots{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center}
+.dots button{appearance:none;border:0;background:none;padding:9px 3px;height:24px;width:30px;cursor:pointer}
+.dots button::before{content:"";display:block;height:3px;border-radius:2px;background:rgb(255 255 255/.6);box-shadow:0 0 5px rgb(0 0 0/.55)}
+.dots button[aria-current]::before{background:#fff;height:4px}
+.fn{max-width:none;font-size:14px;color:var(--mute);margin:clamp(30px,4vw,48px) 0 0}
+#pg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cadi{margin-bottom:22px}
+.cadh{white-space:nowrap}.cadh .lu{vertical-align:-.2em;margin:0 6px 0 4px}
+.cadg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4.4vw,60px) clamp(18px,2.4vw,32px)}
+.cad{margin:0;display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 2;grid-template-rows:auto auto;grid-template-rows:subgrid;row-gap:0}
+.cadv{position:relative;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;color:#121416;background:linear-gradient(#bdbbb8,#d2d0cc 58%,#dedbd6)}
+.cads{position:relative;flex:1 0 auto;aspect-ratio:4/3;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cads:active{cursor:grabbing}
+.cads:focus-visible{outline:3px solid #121416;outline-offset:-3px;border-radius:8px}
+.cads img,.cads canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cads img{object-fit:cover}
+.cadb{position:relative;margin-top:-56px;padding:0 12px 12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.cadb button{pointer-events:auto;appearance:none;min-height:44px;padding:0 14px;border:1.5px solid #121416;border-radius:3px;background:rgb(255 255 255/.72);color:#121416;font:600 15px Barlow,sans-serif;cursor:pointer}
+.cadb button:hover{background:#fff}
+.cadb button[aria-pressed=true]{background:#121416;color:#fff}
+.cadb button:focus-visible{outline:3px solid #1f6fd6;outline-offset:2px}
+.cadj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 18px;padding:10px 14px 12px;border-top:1px solid rgb(18 20 22/.22)}
+.cadj label{font:600 15px Barlow,sans-serif;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:6px}
+.cadj output{font-weight:500;font-variant-numeric:tabular-nums}
+.cadj input{appearance:none;-webkit-appearance:none;flex:0 0 100%;width:100%;height:36px;margin:0;background:transparent;cursor:pointer}
+.cadj input::-webkit-slider-runnable-track{height:2px;background:#121416}
+.cadj input::-moz-range-track{height:2px;background:#121416}
+.cadj input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;border:2px solid #121416;background:#fff}
+.cadj input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;border:2px solid #121416;background:#fff}
+.cadj input:focus-visible{outline:3px solid #1f6fd6;outline-offset:-2px;border-radius:3px}
+.cad.off .cadb,.cad.off .cadj{display:none}.cad.off .cads{cursor:default}
+.cad h4{font:600 clamp(23px,2.2vw,28px)/1.1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;margin:16px 0 6px}
+.cad p{font-size:16.5px;margin:0;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+dialog.cadd{width:min(1200px,96vw);height:min(860px,94dvh);max-width:none;max-height:none;padding:0;border:0;border-radius:8px;overflow:hidden}
+dialog.cadd::backdrop{background:rgb(10 12 14/.78)}
+.cadd .cadv{height:100%;border-radius:0}.cadd .cads{flex:1 1 0;min-height:0;aspect-ratio:auto;touch-action:none}
+@media(max-width:620px){.cadg{grid-template-columns:minmax(0,1fr)}.cad .cadb{margin-top:0}.cadj{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.pg,#pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band proj" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Things I've designed, built, machined and coded.</p>
+    <div class="pg" id="pg"></div>
+    <p class="fn">The rendered pictures are illustrations, not photos. The mist cooler picture is a real photo of my mount on our router.</p>
+    <h3 class="gsub" id="cad">CAD practice</h3>
+    <p class="sub cadi">Projects I did for fun to build my CAD skills. <span class="cadh"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.194 13.707 3.814 1.86-1.86 3.814" /><path d="M16.472 7.528A5 10 0 1 0 13 21.798" /><path d="M21.798 11A10 5 0 1 0 19 15.57" /></svg>Drag one to turn it.</span></p>
+    <div class="cadg">
+      <figure class="cad off" data-cad="drone"><div class="cadv"><div class="cads"><img src="cad-drone.jpg" width="1120" height="840" loading="lazy" alt="3D model of a drone frame with a carbon fiber base with four arms, four posts and an orange top plate" draggable="false"></div><div class="cadb"><button type="button" data-do="apart" aria-pressed="false">Take apart</button><button type="button" data-do="big">Make bigger</button></div></div>
+        <figcaption><h4>5-inch FPV drone frame</h4><p>Designed in Onshape, with a base meant to be carbon fiber. The main sizes are variables, like the 220 mm wheelbase, so I can change one number and the frame updates.</p><div class="go"><a href="https://cad.onshape.com/documents/4c3b884596046c9efcfe381a/w/efc60d679e548881cb49c770/e/b59833042489dd02dcfd55db">Open the drone frame in Onshape</a></div></figcaption></figure>
+      <figure class="cad off" data-cad="arm"><div class="cadv"><div class="cads"><img src="cad-arm.jpg" width="1120" height="840" loading="lazy" alt="3D model of an orange and cream robot arm with a two-finger gripper" draggable="false"></div><div class="cadb"><button type="button" data-do="apart" aria-pressed="false">Take apart</button><button type="button" data-do="big">Make bigger</button></div><div class="cadj" role="group" aria-label="Move the arm"><label>Base<output>0°</output><input type="range" data-j="base" min="-90" max="90" value="0"></label><label>Shoulder<output>0°</output><input type="range" data-j="shoulder" min="-45" max="90" value="0"></label><label>Elbow<output>130°</output><input type="range" data-j="elbow" min="0" max="130" value="130"></label><label>Gripper<output>0°</output><input type="range" data-j="finger" min="-32" max="12" value="0"></label></div></div>
+        <figcaption><h4>Pick-up robot arm</h4><p>The part shapes came from ShapeKit. I put the 57 pieces together in Onshape and set up the joints: the base turns, the shoulder and elbow bend, and gears link the two gripper fingers. The sliders use those same joints and limits.</p><div class="go"><a href="https://cad.onshape.com/documents/4bb6719d74403c62e5844ca0/w/7a81340d914185709b939bd9/e/9bf1394ab9f193a5f247fb11">Open the robot arm in Onshape</a></div></figcaption></figure>
+    </div>
+    <dialog class="cadd" id="cadd" aria-label="CAD model in 3D"></dialog>
+  </div>
+</section>
+
+<style>
+.gsub{font-size:clamp(25px,2.6vw,32px);margin:clamp(40px,5vw,68px) 0 20px;padding-top:18px;border-top:1px solid var(--rule)}
+.gsub:first-of-type{margin-top:6px}
+#giving .im{background:#c9c8c6}
+</style>
+<section class="band" id="giving">
+  <div class="wrap">
+    <h2>Teaching and giving back</h2>
+    <p class="sub">Coaching tennis taught me to break hard tasks into simple, safe steps. I use that everywhere I teach.</p>
+    <h3 class="gsub">Teaching</h3>
+    <div class="pg" id="gc1"></div>
+    <h3 class="gsub">Volunteering</h3>
+    <div class="pg" id="gc2"></div>
+    <p class="fn">The pictures in this section are illustrations. Logos belong to their organizations.</p>
+  </div>
+</section>
+
+<style>
+.jr{background:var(--soft)}
+.tl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.7fr);column-gap:clamp(18px,2.2vw,30px)}
+.tl li{position:relative;padding:26px 0 0;font-size:15.5px;line-height:1.55;color:var(--mute)}
+.tl li::before{content:"";position:absolute;left:0;right:calc(-1*clamp(18px,2.2vw,30px));top:4px;height:1px;background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.tl li:last-child::before{right:0}
+.tl li::after{content:"";position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.tl li.now::before{background:var(--or);height:2px}.tl li.now::after{background:var(--or)}
+.tl .d{display:block;font:600 clamp(25px,2.4vw,31px)/1.05 "Barlow Condensed",Barlow,sans-serif;color:var(--ink);letter-spacing:-.01em}
+.tl b{display:block;font-weight:600;font-size:17px;line-height:1.3;color:var(--ink);margin:10px 0 6px}
+.be{margin-top:clamp(52px,7vw,96px)}
+.bx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,56px);margin-top:26px}
+.bx div{border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);padding-top:18px}
+.bx h3{font-size:clamp(24px,2.4vw,29px);margin-bottom:8px}
+.bx p{font-size:17px;margin:0;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+@media(max-width:920px){.tl{grid-template-columns:minmax(0,1fr)}.tl li{padding:0 0 30px 28px}.tl li::before,.tl li:last-child::before{left:4px;right:auto;top:10px;bottom:-10px;width:1px;height:auto}.tl li:last-child::before{display:none}.tl li::after{top:10px}}
+@media(max-width:620px){.bx{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<section class="band jr" id="journey">
+  <div class="wrap">
+    <div>
+      <h2>My journey</h2>
+      <p class="sub">From middle school robotics to Manufacturing Lead.</p>
+      <ul class="tl">
+        <li><span class="d">Middle school</span><b>Started robotics</b>And kept building bigger LEGO sets.</li>
+        <li><span class="d">Aug 2024</span><b>Joined Golden Warriors Robotics</b>Worked on build, strategy and scouting.</li>
+        <li><span class="d">2025</span><b>CAD team and Manufacturing Deputy</b>Learned Onshape and Fusion 360 CAM; ran CNC and 3D printing.</li>
+        <li><span class="d">Apr 2026</span><b>Manufacturing Lead (Officer)</b>Next: a design-for-manufacturing review, a live parts priority list and firm design freezes.</li>
+        <li class="now"><span class="d">Sep 2026 – now</span><b>NASA Texas Aerospace Scholars</b>Taking the Launch Pad course: mission modules, engineering design challenges and webinars with NASA engineers. I want to learn how engineers design whole missions, not just single mechanisms.</li>
+      </ul>
+    </div>
+    <div class="be">
+      <h2>Beyond the shop</h2>
+      <div class="bx">
+        <div><h3>Tennis</h3><p>I play on the Jordan High School junior varsity team. My youth lessons raised $800 for our school team.</p></div>
+        <div><h3>Technology Student Association</h3><p>TSA competitions sharpened my technical writing and documentation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<style>
+.case{display:none}
+body[class*="in-"] #home{display:none}
+body.in-rr #c-rr,body.in-scrap #c-scrap,body.in-mist #c-mist,body.in-cnc #c-cnc,body.in-steps #c-steps,body.in-resume #c-resume{display:block}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
+.back:hover{color:var(--or)}
+.ch{padding-block:clamp(20px,3vw,40px) clamp(30px,4vw,56px)}
+.ch h1{font-size:clamp(44px,9vw,116px);line-height:.94;letter-spacing:-.022em;margin:14px 0 18px}
+.ch .big{font-size:clamp(20px,2.2vw,26px);line-height:1.42;max-width:44ch;margin:0;text-wrap:pretty}
+.ft{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(18px,2.6vw,34px);margin:clamp(26px,3.4vw,44px) 0 0;padding:0}
+.ft div{border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);padding-top:12px}
+.ft dt{font-size:14px;color:var(--mute)}.ft dd{margin:2px 0 0;font-weight:600;font-size:17px;line-height:1.35}
+.shot{width:100%;height:auto;display:block;border-radius:8px;background:var(--tile)}
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px clamp(24px,5vw,72px);padding-block:clamp(40px,5.4vw,76px)}
+.cs+.cs{border-top:1px solid var(--rule)}
+.cs h2{font-size:clamp(32px,3.6vw,44px)}
+.cs p{font-size:18px;max-width:62ch}.cs p:last-child{margin-bottom:0}
+.lead{font-size:clamp(22px,2.4vw,28px)!important;line-height:1.36;font-weight:500;text-wrap:pretty}
+.cs h3{font-size:clamp(23px,2.2vw,27px);margin:0 0 6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(16px,2.2vw,28px)}
+.two p,.st p{font-size:16.5px;margin:0}
+.two .shot,.st .shot{margin-bottom:14px}
+.wide{grid-column:1/-1}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(16px,2.2vw,28px)}
+.st .shot{aspect-ratio:4/3;object-fit:cover;background:#c9c8c6}
+.li{list-style:none;margin:0;padding:0}
+.li li{border-top:1px solid var(--rule);padding:15px 0;font-size:17px}
+.li li:last-child{border-bottom:1px solid var(--rule)}
+.li b{display:block;font-size:18px}
+.pin{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);align-items:center}
+.pb{position:relative;background:#ff6a33;border-radius:8px;padding:4%}
+.pb div{position:relative}.pb img{width:100%;height:auto;display:block}
+.pb i{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:#fff;color:#121416;border:2px solid #121416;display:grid;place-items:center;font:600 15px/1 Barlow,sans-serif}
+.pin ol{list-style:none;margin:0;padding:0}
+.pin li{display:grid;grid-template-columns:34px minmax(0,1fr);padding:11px 0;border-top:1px solid var(--rule);font-size:16.5px;line-height:1.45}
+.pin li>b:first-child{font-size:17px}
+.pin .btn{margin-top:18px}
+.nm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(16px,2.6vw,34px)}
+.nm b{display:block;font:600 clamp(44px,5.6vw,76px)/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.02em}
+.nm b small{font-size:.45em;letter-spacing:0;margin-left:.14em}
+.nm span{display:block;margin-top:8px;font-size:16px;line-height:1.45;color:var(--mute);max-width:26ch}
+@media(max-width:820px){.nm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.end{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media(max-width:820px){.cs,.pin{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:repeat(2,minmax(0,1fr))}.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.two,.st{grid-template-columns:minmax(0,1fr)}.pb i{width:26px;height:26px;margin:-13px;font-size:14px}}
+</style>
+<article class="case" id="c-rr" aria-label="RoboRescue case study">
+<div class="band ch"><div class="wrap"><a class="back" href="#projects"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>All projects</a>
+  <h1>RoboRescue</h1>
+  <p class="big">A free browser game that shows kids how a robot decides what to do, by sending one into a flood.</p>
+  <dl class="ft"><div><dt>Made for</dt><dd>Kids ages 6 to 12</dd></div><div><dt>Entered in</dt><dd>Congressional App Challenge, Texas District 22, October 2026</dd></div><div><dt>My part</dt><dd>Design, testing and every decision</dd></div><div><dt>Built with</dt><dd>JavaScript, Vite, and Claude as my coding partner</dd></div></dl>
+</div></div>
+<div class="band" style="padding-block:0"><div class="wrap"><img class="shot" src="rr-title.webp" width="1280" height="800" alt="RoboRescue title screen with a rescue bot on treads, a gecko guide and a manta ray robot in a flooded river"></div></div>
+<div class="band" style="padding-block:clamp(16px,2vw,28px) clamp(40px,6vw,90px)"><div class="wrap">
+  <section class="cs"><h2>Why I made it</h2><div>
+    <p class="lead">In 2017, Hurricane Harvey flooded our community. Friends and family were rescued by boat, and five families lived in our home for about two weeks.</p>
+    <p>I never forgot how much the rescuers mattered. Floods keep coming back to Texas, and I started to wonder: what if a robot could go in first, so people don't have to?</p></div></section>
+  <section class="cs"><h2>The problem</h2><div>
+    <p class="lead">Younger kids love robots, but nobody shows them how a robot decides what to do.</p>
+    <p>I see it with the middle school robotics team I coach. I wanted something a kid could open on any phone, tablet or school laptop and understand by playing, with nothing to install and no account.</p></div></section>
+  <section class="cs"><h2>The solution</h2><div>
+    <p class="lead">A game with the same loop real engineers use: build, test, learn why, try again.</p>
+    <p>Kids build a Rescue Bot in three steps. <b>Move</b> is an animal-inspired part, like fins from a manta ray. <b>Sense</b> is a sensor, like echo for finding things in murky water. <b>Think</b> is an IF/THEN rule. Then they test it. If the bot fails, the game never just says "fail." It says why, and asks a question that points to the fix.</p></div>
+    <div class="two wide">
+      <div><img class="shot" src="rr-1.webp" width="1280" height="800" loading="lazy" alt="Bot builder with treads, echo sensor and nudge gently chosen"><h3>Build it</h3><p>First try: treads, an echo sensor and the rule "nudge gently."</p></div>
+      <div><img class="shot" src="rr-2.webp" width="1280" height="800" loading="lazy" alt="The bot is stuck. The hint says treads sink in deep water. Which animal swims without wheels?"><h3>Watch it fail, and learn why</h3><p>"Treads sink in deep water. Which animal swims without wheels?"</p></div>
+      <div><img class="shot" src="rr-3.webp" width="1280" height="800" loading="lazy" alt="Bot builder with fins chosen instead of treads"><h3>Change one thing</h3><p>The other choices are saved, so a kid swaps only the treads for fins.</p></div>
+      <div><img class="shot" src="rr-4.webp" width="1280" height="800" loading="lazy" alt="Mission complete: you cleared the flood"><h3>Clear the flood</h3><p>The bot swims, clears the logs, and a short quiz checks what stuck.</p></div>
+    </div></section>
+  <section class="cs"><h2>How I made it</h2><div><ul class="li">
+    <li><b>Three missions, each teaching one idea</b>Clear the Flood uses a manta ray's fins. Inspect the Bridge uses a gecko's grip to look for cracks. Deep Water Rescue uses an octopus's soft arms to free a sea turtle gently.</li>
+    <li><b>One small file per mission</b>Each mission has a function that takes the robot a kid built and decides what happens. Animal parts are just a list, so adding one means one new entry and a picture.</li>
+    <li><b>Made for real kids</b>I added a first-time guide, read-aloud buttons, bigger tap targets and a mute button on every screen, and cut the pictures from 20 MB to 5 MB so it loads faster.</li>
+    <li><b>Willing to undo my own idea</b>I redesigned the Think step with bigger questions, then went back to the compact IF/THEN rules.</li>
+    <li><b>Private on purpose</b>No accounts, and nothing is sent anywhere. Progress stays in the player's browser. An Engineer Report shows parents and teachers the tries, stuck moments and first-try quiz score.</li>
+    <li><b>Honest about AI</b>I built the code with Claude and made the art with ChatGPT. I designed it, tested it and made the decisions.</li></ul></div></section>
+  <section class="cs"><h2>Where it is now</h2><div>
+    <p class="lead">It's live, free and open source, and I submitted it to the Congressional App Challenge.</p>
+    <p>Next, I'll test it with kids and teachers. I wrote a test script that looks for the spots where a kid hesitates or gets confused. After that, I'll finish the other worlds: land, sky, wild and underground.</p>
+    <div class="end"><a class="btn pri" href="https://sanilsharpsheep.github.io/roborescue/#/">Play RoboRescue</a><a class="btn" href="https://www.youtube.com/watch?v=QRjctLyhc9c">Watch the video</a><a class="btn" href="https://github.com/SanilSharpsheep/roborescue">See the code</a></div></div></section>
+  <a class="back" href="#scrapmatch">Next: ScrapMatch<svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div></div></article>
+<article class="case" id="c-scrap" aria-label="ScrapMatch case study">
+<div class="band ch"><div class="wrap"><a class="back" href="#projects"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>All projects</a>
+  <h1>ScrapMatch</h1>
+  <p class="big">A free app that answers one shop question: which piece of scrap should I check first, and why?</p>
+  <dl class="ft"><div><dt>Made for</dt><dd>Students who need a part, and teammates at the scrap rack</dd></div><div><dt>Made in</dt><dd>December 2026</dd></div><div><dt>My part</dt><dd>Created it: the idea, features and rules</dd></div><div><dt>Built with</dt><dd>React and TypeScript, with help from Claude Code</dd></div></dl>
+</div></div>
+<div class="band" style="padding-block:0"><div class="wrap"><img class="shot" src="sm-title.jpg" width="1280" height="800" alt="ScrapMatch first page: Which offcut fits? with a 3D rack of leftover pieces"></div></div>
+<div class="band" style="padding-block:clamp(16px,2vw,28px) clamp(40px,6vw,90px)"><div class="wrap">
+  <section class="cs"><h2>The problem</h2><div>
+    <p class="lead">A student can ask for new material while a good leftover piece is already sitting on the rack.</p>
+    <p>It's hard to tell how big each piece is, where it is, or whether the part really fits.</p></div></section>
+  <section class="cs"><h2>The solution</h2><div>
+    <p class="lead">Type in the part. ScrapMatch checks every piece you've measured and tells you which bin to look in.</p>
+    <p>It picks the smallest piece that fits, so bigger pieces stay free for bigger parts. A drawing to scale shows why. These pictures use made-up sample pieces.</p></div>
+    <div class="two wide">
+      <div><img class="shot" src="sm-1.jpg" width="1280" height="800" loading="lazy" alt="ScrapMatch says check A1 first, with the part using 38.4% of the piece"><h3>Find a piece that fits</h3><p>The plate fits the piece in bin A1, but uses only 38.4% of it.</p></div>
+      <div><img class="shot" src="sm-2.jpg" width="1280" height="800" loading="lazy" alt="ScrapMatch says check B2 first, with the part turned 90 degrees and using 72% of the piece"><h3>Turn the part</h3><p>Turned 90°, it fits a smaller piece in B2 and uses 72% of it.</p></div>
+      <div><img class="shot" src="sm-3.jpg" width="1280" height="800" loading="lazy" alt="Piece AL-033 doesn't fit. It is 1 mm too narrow, with the edge shown enlarged"><h3>See why a piece fails</h3><p>This one has enough area, but it's 1 mm too narrow. The app says to measure it again.</p></div>
+      <div><img class="shot" src="sm-4.jpg" width="1280" height="800" loading="lazy" alt="Drawing with clamps on the left and right and the path of the cutter around the part"><h3>Leave room for the machine</h3><p>With a 1/4 inch cutter and two clamps, B2 no longer has room. The answer moves to A1.</p></div>
+    </div></section>
+  <section class="cs"><h2>How it works</h2><div><ul class="li">
+    <li><b>Rules anyone can check</b>The piece must be the same material and thickness. The edge space comes off all four sides. What's left has to be wide enough and tall enough.</li>
+    <li><b>No rounding mistakes</b>Sizes are saved as whole micrometers, so 189.999 mm is never treated as 190 mm. You can type inches or millimeters.</li>
+    <li><b>Made for the shop</b>It prints a setup sheet with part positions from a zero corner, and QR labels for the pieces.</li>
+    <li><b>Private on purpose</b>No online account. Your name tag and your list stay in your browser, and teammates share a list as a file.</li>
+    <li><b>Honest about AI</b>I created ScrapMatch and wrote the plan without AI. Then I built the code with Claude Code.</li></ul></div></section>
+  <section class="cs"><h2>Where it is now</h2><div>
+    <p class="lead">It's live, free and open source, and all 294 automatic checks of its rules pass.</p>
+    <p>I haven't tried it with real scrap and real people yet. That's next: a teammate looks for a piece with the app and without it, and I time both. It only checks size, so you still measure before you cut.</p>
+    <div class="end"><a class="btn pri" href="https://sanilsharpsheep.github.io/scrapmatch/">Try ScrapMatch</a><a class="btn" href="https://github.com/SanilSharpsheep/scrapmatch">See the code</a></div></div></section>
+  <a class="back" href="#cnc-router">Next: CNC router<svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div></div></article>
+<article class="case" id="c-mist" aria-label="CNC mist cooler mount case study">
+<div class="band ch"><div class="wrap"><a class="back" href="#projects"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>All projects</a>
+  <h1>CNC mist cooler mount</h1>
+  <p class="big">A two-piece clamp that holds a mist nozzle on our router, so nobody has to spray by hand while it cuts.</p>
+  <dl class="ft"><div><dt>Made for</dt><dd>Our team's CNC router, FRC 8576</dd></div><div><dt>Tool</dt><dd>Onshape</dd></div><div><dt>My part</dt><dd>All of it: the design, the 3D print and putting it on the router</dd></div><div><dt>Design</dt><dd>Two clamp halves, bolted together</dd></div></dl>
+</div></div>
+<div class="band" style="padding-block:0"><div class="wrap"><img class="shot" src="photo-mist-close.jpg" width="1500" height="938" alt="Photo of the yellow 3D-printed mount clamped around the router spindle, with the mist hoses plugged in"></div></div>
+<div class="band" style="padding-block:clamp(16px,2vw,28px) clamp(40px,6vw,90px)"><div class="wrap">
+  <section class="cs"><h2>The problem</h2><div>
+    <p class="lead">To keep aluminum cool, someone used to stand at the router and spray alcohol from a can while it was cutting.</p>
+    <p>That put a person close to a spinning bit with a flammable spray in their hand. It also only cooled the metal when someone was actually spraying. And heat builds fast: in our September 2026 tests, one small aluminum pocket passed 85°F within seconds.</p></div></section>
+  <section class="cs"><h2>The solution</h2><div>
+    <p class="lead">Mount the nozzle on the spindle and let the machine do the spraying.</p>
+    <p>The mount holds the nozzle at the right angle, and the nozzle sprays air and alcohol. Wherever the bit goes, the nozzle goes too. It sprays the whole time the router is cutting, and people can stay back from the bit.</p></div>
+    <div class="two wide"><div><img class="shot" src="photo-mist-router.jpg" width="1100" height="1100" loading="lazy" alt="Photo of the mount on the router, with a blue flexible hose running down to a nozzle aimed at the bit"><p>On our router. The nozzle points at the bit and moves with it.</p></div><div><img class="shot" src="photo-mist-top.jpg" width="1100" height="1100" loading="lazy" alt="Photo from above of the mount wrapped around the spindle, with two clear hoses plugged into the nozzle holder"><p>From above. The ring wraps around the spindle, and the hoses plug in at the top.</p></div></div>
+    <div class="pin wide"><div class="pb"><div><img src="spin-21.webp" width="840" height="700" loading="lazy" alt="The mount with six numbered features"><i style="left:28%;top:15%" aria-hidden="true">1</i><i style="left:43%;top:27%" aria-hidden="true">2</i><i style="left:14.5%;top:33%" aria-hidden="true">3</i><i style="left:60%;top:52%" aria-hidden="true">4</i><i style="left:33.5%;top:79%" aria-hidden="true">5</i><i style="left:77.2%;top:45%" aria-hidden="true">6</i></div></div>
+      <div><ol><li><b>1</b><span><b>Nozzle holder.</b> The pocket the mist nozzle sits in.</span></li><li><b>2</b><span><b>Tower.</b> A tapered shape that carries the holder up and out from the spindle.</span></li><li><b>3</b><span><b>Side slot.</b> An opening cut through the side of the holder.</span></li><li><b>4</b><span><b>Round bore.</b> Sized to wrap around the spindle.</span></li><li><b>5</b><span><b>Bolt tabs.</b> One bolt on each side squeezes the clamp tight.</span></li><li><b>6</b><span><b>Split.</b> Two halves, so it goes on without taking the spindle out.</span></li></ol><button type="button" class="btn pri" data-see3>Turn it in 3D</button></div></div></section>
+  <section class="cs"><h2>The part in numbers</h2><div><p>Measured from the CAD model.</p></div>
+    <div class="nm wide"><div><b>80.4<small>mm</small></b><span>Bore. The whole design starts from this one size.</span></div><div><b>69<small>mm</small></b><span>From the center of the spindle to the center of the nozzle pocket.</span></div><div><b>4</b><span>Bolts on the real mount: two close the clamp, two pinch the nozzle holder.</span></div><div><b>161<small>cm³</small></b><span>Material in both halves together, about two thirds of a cup.</span></div></div></section>
+  <section class="cs"><h2>How I made it</h2><div><p>I started with a square clamp, then switched to a round one. A round ring touches a round spindle all the way around, while a square one only touches it in a few places. Orange shows what each step added.</p></div>
+    <div class="st wide"><div><img class="shot" src="ms-1.webp" width="1000" height="750" loading="lazy" alt="Render of the first square clamp concept"><h3>Square concept</h3><p>A square clamp with a tapered tower holding a square nozzle holder.</p></div><div><img class="shot" src="ms-2.webp" width="1000" height="750" loading="lazy" alt="Render of the round ring split into two halves"><h3>Round ring</h3><p>A ring sized to the spindle, split in two so it can clamp on.</p></div><div><img class="shot" src="ms-3.webp" width="1000" height="750" loading="lazy" alt="Render of the ring with the new tower in orange"><h3>Tower</h3><p>A tapered shape lofted from the ring up to where the nozzle will sit.</p></div><div><img class="shot" src="ms-4.webp" width="1000" height="750" loading="lazy" alt="Render with the new nozzle holder in orange"><h3>Nozzle holder</h3><p>A square pocket for the nozzle, then a slot through its side.</p></div><div><img class="shot" src="ms-5.webp" width="1000" height="750" loading="lazy" alt="Render with the new bolt tabs in orange"><h3>Bolt tabs</h3><p>Tabs mirrored to both sides, plus a pair on the holder. One variable sets the clamp tab length.</p></div><div><img class="shot" src="photo-mist-back.jpg" width="1000" height="750" loading="lazy" alt="Photo of the finished 3D-printed mount bolted onto the router, seen from the nozzle holder side"><h3>Finished part</h3><p>Fillets and chamfers so nothing sharp is left to handle, then it bolts together.</p></div></div></section>
+  <section class="cs"><h2>How I'd prove it works</h2><div>
+    <p class="lead">Cut the same part twice, once with the mount and once without, and see which one runs cooler.</p>
+    <p>I already know how to measure it. In September we cut eight pockets in one aluminum panel and read the temperature after each with an infrared thermometer. The part warmed about 1.4°F per pocket and peaked at 87°F on a thin strip. Running that test both ways would show whether aiming at the bit keeps those thin strips cooler.</p></div></section>
+  <section class="cs"><h2>Where it is now</h2><div>
+    <p class="lead">It's on our router now, and nobody has to stand there with a spray can.</p>
+    <p>It's safer for the people running the machine, and more efficient, because the cooling never stops mid-cut.</p>
+    <p>I 3D printed it, and the first print worked. It was on our router before our September 2026 tests, and we've cut more than 20 parts with it.</p>
+    <div class="end"><a class="btn pri" href="#design-steps">See all 12 design steps</a><a class="btn" href="https://cad.onshape.com/documents/2495c6846b57bb42c7925884/w/e667772c9ddb159224cef887/e/fd4507debb63b56a5632effd">Open it in Onshape</a></div></div></section>
+  <a class="back" href="#roborescue">Next: RoboRescue<svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div></div></article>
+<style>
+/* CNC page: uses the shared case-study layout above; only the drawing, chart and tables need their own styles */
+#c-cnc{--panel:var(--bg);--mdf:#c9a46b}
+.cnc-kick{margin:14px 0 0}.cnc-kick+h1{margin-top:6px!important}
+.ch .cnc-more{font-size:18px;margin:16px 0 0;max-width:62ch}
+.cnc-nums{margin-top:clamp(30px,4vw,52px)}.cnc-nums>div{border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);padding-top:14px}
+.nm.cnc-nums b{font-size:clamp(30px,3.5vw,41px)}
+.cnc-nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:26px}
+.cnc-nav a{color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--or)}
+.cnc-nav a:hover{color:var(--or)}
+.cnc-xs{width:100%;height:auto;display:block;background:var(--soft);border-radius:8px}
+.cnc-seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cnc-seg .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cs .cnc-cap{font-size:14px;color:var(--mute)}
+.cnc-e{border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);padding-top:18px}
+.cs .cnc-when{font-size:14px;color:var(--mute);margin:0 0 14px}
+.cnc-e dl{margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px 18px;font-size:16.5px;line-height:1.5}
+.cnc-e dt{color:var(--mute)}.cnc-e dd{margin:0}
+.cnc-keys{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:8px}
+.cnc-keys label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:16px}
+.cnc-keys input{width:20px;height:20px;accent-color:var(--ink)}
+.cnc-fig{position:relative;height:clamp(340px,38vw,440px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cnc-fig svg{position:absolute;inset:0;width:100%;height:100%}
+.cnc-fig text{font:14px Barlow,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.cnc-t{overflow-x:auto}.cnc-t table{border-collapse:collapse;width:100%;font-size:16.5px}
+.cnc-t th,.cnc-t td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.cnc-t th{font-weight:500;font-size:14px;color:var(--mute);border-bottom-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.cnc-t .cnc-n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cnc-t tr>:last-child{padding-right:0}.cnc-t .cnc-n+:not(.cnc-n){padding-left:20px}
+#cnc-problem .li b{display:inline;font-size:inherit}
+@media(max-width:600px){.cnc-t table{font-size:13.5px}.cnc-t th,.cnc-t td{padding:9px 7px 9px 0}.cnc-t th{font-size:13px}.cnc-t .cnc-n+:not(.cnc-n){padding-left:6px}.cnc-e dl{grid-template-columns:minmax(0,1fr);gap:2px}.cnc-e dd{margin-bottom:10px}}
+</style>
+<article class="case" id="c-cnc" aria-label="CNC router case study">
+<div class="band ch"><div class="wrap"><a class="back" href="#projects"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>All projects</a>
+  <p class="lab cnc-kick">Case study · CNC machining · FRC Team 8576</p>
+  <h1>Making our CNC router production-ready</h1>
+  <p class="big">In September 2026, our manufacturing subteam ran four offseason experiments on our hobby-grade OMIO CNC router.</p>
+  <p class="cnc-more">We fixed our Z-zero, stopped damaging the spoilboard, tested cutting aluminum with air only and wrote down settings that work the first time.</p>
+  <div class="nm cnc-nums"><div><b>22.35</b><span>gauge block offset that stopped cuts going into the MDF</span></div><div><b>4</b><span>experiments, each with problem, method, result</span></div><div><b>1.135 / 1.25 / 0.06″</b><span>counterbore that worked in polycarb and aluminum</span></div><div><b>3</b><span>materials with baseline feeds and speeds</span></div></div>
+  <nav class="cnc-nav" aria-label="Sections"><a href="#cnc-outcome">Outcome</a><a href="#cnc-role">My role</a><a href="#cnc-experiments">Experiments</a><a href="#cnc-data">Data</a><a href="#cnc-settings">Settings</a><a href="#cnc-lessons">Lessons</a></nav>
+</div></div>
+<div class="band" style="padding-block:0"><div class="wrap"><img class="shot" src="p-cnc.webp" width="1120" height="700" alt="Illustration of an end mill cutting a gear from aluminum plate"></div></div>
+<div class="band" style="padding-block:clamp(16px,2vw,28px) clamp(40px,6vw,90px)"><div class="wrap">
+  <section class="cs" id="cnc-outcome"><h2>Outcome</h2><div>
+    <p class="lead">The touch probe was zeroing Z wrong, so every through-cut dug into the MDF spoilboard.</p>
+    <p>After tuning the gauge block offset in small steps, the bit now cuts all the way through the part and barely touches the board, so the spoilboard lasts longer.</p></div>
+    <div class="pin wide"><svg class="cnc-xs" id="cnc-xs" viewBox="0 0 640 330" role="img" aria-label="Cross-section of an endmill cutting through a part into an MDF spoilboard"></svg>
+      <div><div class="cnc-seg" role="group" aria-label="Calibration state"><button type="button" class="btn" id="cnc-bBefore" aria-pressed="false">Before calibration</button><button type="button" class="btn" id="cnc-bAfter" aria-pressed="true">After: offset 22.35</button></div>
+      <p class="cnc-cap">Illustration of what we saw, not to scale.</p></div></div></section>
+  <section class="cs" id="cnc-role"><h2>My role</h2><div>
+    <p>Before these tests, I optimized a gear part for Prospector v2. Using AI-assisted toolpath analysis, I adjusted spindle speed, feed rates and lead-in/lead-out, presented the data to my team lead, and after approval cut its machining time from two hours to under one.</p>
+    <p>The offseason experiments below build on that work.</p></div></section>
+  <section class="cs" id="cnc-problem"><h2>Problem and constraints</h2><div><ul class="li">
+        <li><b>Z-zero was off.</b> The touch probe set Z wrong, so cuts went deep into the MDF spoilboard and wore it out.</li>
+        <li><b>Alcohol spray swelled the board.</b> It soaked into the MDF, the surface went uneven and our cuts came out wrong.</li>
+        <li><b>The vacuum was clogged</b> with polycarbonate shards and had little suction. Clearing it brought the suction back.</li>
+        <li><b>Constraints:</b> OMIO CNC router, MDF spoilboard, three materials (polycarbonate, SRPP, aluminum), and the pressure of build season.</li>
+      </ul></div></section>
+  <section class="cs" id="cnc-experiments"><h2>Four experiments</h2><div class="two wide" id="cnc-cards"></div></section>
+  <section class="cs" id="cnc-data"><h2>Aluminum warmed about 1.4°F per pocket without lubricant</h2><div>
+    <p>We cut 8 pockets in one aluminum panel and read an IR thermometer after each. Large and medium pockets cut fine with little or no lubricant. Small pocket 7 heated past 85°F within seconds, so it got full lubricant. Thin strips of metal stayed hotter than large flat areas because they can't spread heat as well. The hottest reading was 87°F, on a thin strip next to pocket 8.</p>
+    <p>Trend line: T = 1.405 × pocket + 70.43, from a single pilot run on one part.</p></div>
+    <div class="wide"><div class="cnc-keys">
+      <label><input type="checkbox" id="cnc-kRef" checked> Part (reference)</label>
+      <label><input type="checkbox" id="cnc-kFit" checked> Trend line</label>
+      <label><input type="checkbox" id="cnc-kStrip" checked> Thin strips between pockets</label>
+      <label><input type="checkbox" id="cnc-kSpin"> At spindle</label></div>
+      <div class="cnc-fig"><svg id="cnc-ch" role="img" aria-label="Temperature by pocket number"></svg></div>
+      <p class="cnc-cap" style="margin-top:12px">Blue shading marks pockets cut with lubricant (1–3 slight, 7 full). Thin-strip bars show the range we read.</p></div>
+    <div class="wide"><h3 style="margin:14px 0 10px">Counterbore trials: the Z error was the cause, not the size</h3>
+      <div class="cnc-t"><table><thead><tr><th>Material</th><th class="cnc-n">Try</th><th class="cnc-n">Inner Ø</th><th class="cnc-n">Outer Ø</th><th class="cnc-n">Depth</th><th>Result</th></tr></thead><tbody id="cnc-cb"></tbody></table></div></div></section>
+  <section class="cs" id="cnc-settings"><h2>Settings we use now</h2><div>
+    <div class="cnc-t"><table><thead><tr><th>Parameter</th><th class="cnc-n">Polycarb</th><th class="cnc-n">SRPP</th><th class="cnc-n">Aluminum</th></tr></thead><tbody id="cnc-st"></tbody></table></div>
+    <p class="cnc-cap" style="margin-top:12px">Units: RPM, in/min, in. Aluminum now runs with air and an alcohol mist from the <a href="#mist-cooler">mist cooler</a>, because small pockets get hot.</p></div></section>
+  <section class="cs" id="cnc-lessons"><h2>What I learned</h2><div><ul class="li">
+        <li>Zero Z correctly before tuning anything else. The first counterbore failed because of Z, not the diameter.</li>
+        <li>In our test, air alone cooled aluminum well enough, and it kept the MDF dry.</li>
+        <li>Small pockets and thin strips of metal heat up fastest, so they need the most attention.</li>
+      </ul></div></section>
+  <section class="cs"><h2>Next steps</h2><div><ul class="li">
+        <li>Log temperature against time, not pocket number.</li>
+        <li>Collect more data points before treating the trend line as a rule.</li>
+      </ul></div></section>
+  <a class="back" href="#mist-cooler">Next: CNC mist cooler mount<svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div></div>
+</article>
+<script>
+{
+const $=id=>document.getElementById('cnc-'+id);
+/* cross-section */
+const xs=$('xs');
+const drawXS=after=>{
+  const tipY=after?232:262, gouge=after?3:30;
+  let hatch='';for(let x=-40;x<680;x+=18)hatch+=`<line x1="${x}" y1="330" x2="${x+60}" y2="232" stroke="#a9844d" stroke-width="2" opacity=".55"/>`;
+  xs.innerHTML=`
+  <defs><clipPath id="cnc-cm"><rect x="0" y="232" width="640" height="98"/></clipPath>
+  <linearGradient id="cnc-al" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dfe3e7"/><stop offset="1" stop-color="#a9b1b9"/></linearGradient>
+  <linearGradient id="cnc-bit" x1="0" x2="1"><stop offset="0" stop-color="#8d959d"/><stop offset=".45" stop-color="#eef1f4"/><stop offset="1" stop-color="#6f777f"/></linearGradient></defs>
+  <rect x="0" y="232" width="640" height="98" fill="var(--mdf)"/><g clip-path="url(#cnc-cm)">${hatch}</g>
+  <path d="M290 232 L290 ${232+gouge} Q320 ${232+gouge+6} 350 ${232+gouge} L350 232 Z" fill="#6e5330"/>
+  <rect x="60" y="170" width="230" height="62" fill="url(#cnc-al)" stroke="#5d656d"/>
+  <rect x="350" y="170" width="230" height="62" fill="url(#cnc-al)" stroke="#5d656d"/>
+  <rect x="60" y="170" width="520" height="5" fill="#fff" opacity=".6"/>
+  <rect x="296" y="20" width="48" height="60" rx="4" fill="#3b4148"/>
+  <rect x="304" y="80" width="32" height="${tipY-80}" fill="url(#cnc-bit)"/>
+  ${[0,1,2,3,4,5].map(i=>`<line x1="304" y1="${96+i*((tipY-104)/5)}" x2="336" y2="${106+i*((tipY-104)/5)}" stroke="#5d656d" stroke-width="2"/>`).join('')}
+  <line x1="40" y1="232" x2="600" y2="232" stroke="var(--or)" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="70" y="160" font-size="17" fill="var(--ink)" font-family="Barlow">Part (polycarb or aluminum)</text>
+  <text x="70" y="318" font-size="17" fill="#3b2a12" font-family="Barlow">MDF spoilboard</text>
+  <text x="360" y="${after?222:300}" font-size="18" font-weight="600" fill="${after?'var(--ink)':'#fff'}" font-family="Barlow">${after?'Stops at the part bottom':'Tip digs into the MDF'}</text>`;
+  $('bBefore').setAttribute('aria-pressed',!after);$('bAfter').setAttribute('aria-pressed',after);
+};
+$('bBefore').addEventListener('click',()=>drawXS(false));
+$('bAfter').addEventListener('click',()=>drawXS(true));
+drawXS(true);
+
+/* experiment cards */
+const E=[
+ {t:'1. Z-axis probe calibration',w:'September 2026',p:'The touch probe zeroed Z wrong, so cuts went deep into the MDF spoilboard.',m:'Changed the gauge block height offset in small steps and ran a test cut after each change.',r:'Offset 22.35. The bit cuts all the way through the part without cutting into the MDF.',k:'Counterbore try 1 failed from the Z error; after the fix the next tries worked.'},
+ {t:'2. Aluminum temperature and lubricant',w:'September 10, 2026',p:'We didn’t know when aluminum needs lubricant while pocketing.',m:'Cut 8 pockets in one panel. IR thermometer readings at the part, the spindle, thin strips and large flat areas.',r:'Large and medium pockets need little or none. Small pockets heat fast. Part warmed about 1.4°F per pocket.',k:'Readings table and trend line (see the chart below).'},
+ {t:'3. Air only vs. alcohol spray',w:'September 2026',p:'Alcohol spray soaked into the MDF, it swelled, and the uneven surface threw off cuts.',m:'Cut aluminum with air blast only.',r:'Air alone cools aluminum well enough. Setting after this test: high air blast, no alcohol.',k:''},
+ {t:'4. Counterbore sizing',w:'September 26, 2026',p:'Counterbores came out with the wrong outer diameter.',m:'Three tries in 3/4″ polycarbonate, then one in 3/16″ aluminum, changing the outer diameter.',r:'1.135″ inner, 1.245–1.25″ outer, 0.06″ deep works in both materials.',k:'Aluminum worked on the first try once Z was correct.'}];
+$('cards').innerHTML=E.map(e=>`<article class="cnc-e"><h3>${e.t}</h3><p class="cnc-when">${e.w}</p><dl><dt>Problem</dt><dd>${e.p}</dd><dt>Method</dt><dd>${e.m}</dd><dt>Result</dt><dd>${e.r}</dd>${e.k?`<dt>How we know</dt><dd>${e.k}</dd>`:''}</dl></article>`).join('');
+
+/* counterbore table */
+const C=[['3/4″ polycarb',1,'1.135″','1.22″','0.06″','Outer too small (Z-axis error)'],['3/4″ polycarb',2,'1.135″','1.25″','0.06″','Worked'],['3/4″ polycarb',3,'1.135″','1.245″','0.06″','Worked'],['3/16″ aluminum',1,'1.135″','1.245″','0.06″','Worked on the first try']];
+$('cb').innerHTML=C.map(r=>`<tr><td>${r[0]}</td><td class="cnc-n">${r[1]}</td><td class="cnc-n">${r[2]}</td><td class="cnc-n">${r[3]}</td><td class="cnc-n">${r[4]}</td><td>${r[5]}</td></tr>`).join('');
+
+/* settings table */
+const S=[['Spindle speed (RPM)','14,500','18,000','19,500'],['Cutting feed','60','180','30'],['Lead-in','55','170','25'],['Ramp','45','60','25'],['Plunge','23','23','20'],['Max roughing depth','0.07','0.07','0.03'],['Air blast','Med','Med','High'],['Alcohol','–','–','Mist']];
+$('st').innerHTML=S.map(r=>`<tr><td>${r[0]}</td><td class="cnc-n">${r[1]}</td><td class="cnc-n">${r[2]}</td><td class="cnc-n">${r[3]}</td></tr>`).join('');
+
+/* chart */
+const REF=[[1,73],[2,73],[3,73],[4,75],[5,79],[6,79],[7,81],[8,81]];
+const SPIN=[[1,73],[2,73],[3,73],[6,83],[7,79],[8,84]];
+const STRIP=[[4,85,85],[5,83,83],[6,82,85],[7,85,86,1],[8,84,87]];
+const LUBE=[1,2,3,7];
+const ch=$('ch');
+const on=id=>$(id).checked;
+const drawCh=()=>{
+  const W=ch.clientWidth,H=ch.clientHeight;if(!W||!H)return;
+  const L=46,R=16,T=20,B=44,y0=70,y1=90;
+  const X=p=>L+(p-0.5)/8*(W-L-R),Y=t=>T+(y1-t)/(y1-y0)*(H-T-B);
+  const bw=(W-L-R)/8;let s='';
+  LUBE.forEach(p=>{s+=`<rect x="${X(p)-bw/2}" y="${T}" width="${bw}" height="${H-T-B}" fill="var(--tape)" opacity=".12"/>`});
+  for(let t=70;t<=90;t+=5){s+=`<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--rule)"/><text x="${L-8}" y="${Y(t)+5}" text-anchor="end">${t}°</text>`}
+  for(let p=1;p<=8;p++){if(W<420&&p%2===0&&p!==8)continue;s+=`<text x="${X(p)}" y="${H-B+22}" text-anchor="middle">${p}</text>`}
+  s+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle">Pocket number</text>`;
+  if(on('kFit'))s+=`<line x1="${X(0.6)}" y1="${Y(1.405*0.6+70.43)}" x2="${X(8.4)}" y2="${Y(1.405*8.4+70.43)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/><text x="${L+12}" y="${T+22}">T = 1.405 × pocket + 70.43</text>`;
+  if(on('kStrip'))STRIP.forEach(([p,lo,hi,open])=>{const x=X(p)+bw*0.18;s+=`<line x1="${x}" x2="${x}" y1="${Y(lo)+(lo===hi?4:0)}" y2="${Y(hi)-(lo===hi?4:0)}" stroke="var(--or)" stroke-width="9" stroke-linecap="round"/>`;if(open)s+=`<path d="M${x-7} ${Y(hi)-8} L${x} ${Y(hi)-18} L${x+7} ${Y(hi)-8} Z" fill="var(--or)"/>`});
+  if(on('kSpin'))SPIN.forEach(([p,t])=>{const x=X(p)-bw*0.18;s+=`<rect x="${x-6}" y="${Y(t)-6}" width="12" height="12" fill="none" stroke="var(--tape)" stroke-width="2.5"/>`});
+  if(on('kRef'))REF.forEach(([p,t])=>{s+=`<circle cx="${X(p)}" cy="${Y(t)}" r="7" fill="var(--ink)"/>`});
+  if(on('kStrip'))s+=`<text x="${X(8)+bw*0.18}" y="${Y(87)-10}" text-anchor="end" font-weight="600">87° max</text>`;
+  ch.innerHTML=s;
+};
+const ro=new ResizeObserver(drawCh);ro.observe(ch);
+['kRef','kFit','kStrip','kSpin'].forEach(id=>$(id).addEventListener('change',drawCh));
+
+}
+</script>
+<style>
+#c-steps{--bg:light-dark(#fff,#121416);--ink:light-dark(#121416,#eceff1);--mute:light-dark(#555c63,#a7aeb5);--rule:light-dark(#d6dade,#30363c);--or:light-dark(#e2450e,#ff6a33);--card:light-dark(#f6f7f8,#1c2024);background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;
+p{max-width:none}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4.5vw,56px) max(5vw,16px)}
+a{color:var(--or)}
+.ds-top h1{font-size:clamp(36px,5vw,56px)}
+.ds-top p{max-width:68ch;font-size:18px;margin:12px 0 0}
+.ds-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px;border-top:3px solid var(--ink)}
+.ds-stages a{padding:10px 12px 0 0;text-decoration:none;color:var(--ink)}
+.ds-stages b{display:block;font-family:"Barlow Condensed";font-size:24px;color:var(--or)}
+.ds-stages span{font-size:14.5px;color:var(--mute)}
+@media(max-width:640px){.ds-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.ds-stages a{padding-bottom:10px}}
+.ds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ds-step{background:var(--card);border:1px solid var(--rule);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.ds-step .ds-im{background:#fff;aspect-ratio:9/7;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--rule)}
+.ds-step img{max-width:100%;max-height:100%;display:block}
+.ds-step .ds-tx{padding:14px 16px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+.ds-step .ds-n{font-family:"Barlow Condensed";font-size:34px;line-height:1;color:var(--or);grid-row:span 2}
+.ds-step p{margin:0;font-weight:500}
+.ds-step small{color:var(--mute);font-size:13.5px}
+.ds-step.ds-wide{grid-column:1/-1}
+.ds-step.ds-wide .ds-im{aspect-ratio:auto;max-height:520px}
+@media(max-width:700px){.ds-grid{grid-template-columns:minmax(0,1fr)}}
+.ds-foot{border-top:1px solid var(--rule)}
+.ds-foot p{margin:0 0 8px;max-width:72ch;font-size:15px;color:var(--mute)}
+}
+</style>
+<article class="case" id="c-steps" aria-label="Mist cooler mount design steps">
+<header class="band ds-top">
+  <div class="wrap">
+    <a class="back" href="#mist-cooler"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Mist cooler case study</a>
+    <h1>CNC mist cooler mount: from first idea to final design</h1>
+    <p>A clamp that holds our CNC router's mist cooler nozzle. It started as a square clamp, became a round two-piece clamp, and ended with bolt tabs, a nozzle holder and smoothed edges. Orange shows the part of the model each step added.</p>
+    <nav class="ds-stages" aria-label="Stages">
+      <a href="#ds-s1"><b>Step 1</b><span>Square concept</span></a>
+      <a href="#ds-s2"><b>Steps 2–8</b><span>Building the round clamp</span></a>
+      <a href="#ds-s9"><b>Steps 9–11</b><span>Final design and views</span></a>
+      <a href="#ds-s12"><b>Step 12</b><span>Assembly</span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="band" style="padding-top:8px">
+  <div class="wrap ds-grid" id="ds-grid"></div>
+</div>
+
+<div class="band ds-foot">
+  <div class="wrap">
+    <p>The pictures come from my <a href="https://cad.onshape.com/documents/2495c6846b57bb42c7925884/w/e667772c9ddb159224cef887/e/fd4507debb63b56a5632effd">Onshape document</a>.</p>
+  </div>
+</div>
+</article>
+<script>
+{
+const S=[
+ ['01-square-clamp-concept','Started with a square clamp and a tapered tower holding a square nozzle holder.','Part Studio: Cnc Mist cooler square'],
+ ['02-ring-started','Switched to a round ring sized to the spindle and split it into two halves so it can clamp on.','Extrude 1, Split 1'],
+ ['03-loft-tower','Lofted a tapered tower up from the ring to carry the nozzle holder.','Loft 1'],
+ ['04-nozzle-holder','Extruded the square holder that the mist nozzle sits in.','Extrude 5'],
+ ['05-holder-walls','Shaped the inside walls of the square holder.','Extrude 6, Extrude 7'],
+ ['06-side-slot','Cut a slot through the side of the holder.','Extrude 8'],
+ ['07-full-band','Built the clamp band up to its full height.','Extrude 13, Extrude 14, Extrude 15'],
+ ['08-bolt-tabs-mirrored','Added bolt tabs and mirrored them so both halves bolt together; tab length is set by a variable.','Extrude 3, 4, 16, Mirror 1, #Tab_Length'],
+ ['09-final-round-design','Final design, with fillets and chamfers to smooth sharp edges.','Fillets 2–10, Chamfers 4–5'],
+ ['10-top-view','Top view: a two-piece clamp with bolt tabs on both sides and a split, bolted nozzle holder.','Top view'],
+ ['11-front-view','Front view: two bolt holes in each tab and the tapered tower behind the band.','Front view'],
+ ['12-assembly-with-bolt','Assembly with a bolt in place on the clamp tab.','Assembly 1']];
+const anchors={0:'s1',1:'s2',8:'s9',11:'s12'};
+document.getElementById('ds-grid').innerHTML=S.map((s,i)=>`<figure class="ds-step${i===10?' ds-wide':''}" id="ds-${anchors[i]||'step'+(i+1)}" style="margin:0"><div class="ds-im"><img src="step-${s[0]}.jpg" alt="${s[1]}" loading="lazy"></div><figcaption class="ds-tx"><span class="ds-n">${i+1}</span><p>${s[1]}</p><small>${s[2]}</small></figcaption></figure>`).join('');
+}
+</script>
+<style>
+#c-resume{--bg:light-dark(#e9ebed,#121416);--ink:light-dark(#121416,#eceff1);--mute:light-dark(#555c63,#a7aeb5);--panel:light-dark(#fff,#1c2024);--rule:light-dark(#d6dade,#30363c);--or:light-dark(#e2450e,#ff6a33);background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;;padding:clamp(16px,4vw,48px) max(4vw,16px);
+p{max-width:none}
+.rs-bk{max-width:820px;margin:0 auto 6px}
+h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:clamp(34px,5vw,46px);line-height:1.05;margin:0 0 4px}
+a{color:var(--or)}
+p{margin:0 0 8px}
+.rs-doc{max-width:820px;margin:0 auto;background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:clamp(20px,4vw,44px)}
+.rs-doc h4{font:600 15px Barlow,sans-serif;color:var(--or);margin:22px 0 8px;border-bottom:1px solid var(--rule);padding-bottom:4px}
+.rs-doc .rs-ct{font-size:14.5px;color:var(--mute);overflow-wrap:anywhere}
+.rs-doc p,.rs-doc li{font-size:15.5px}
+ul.rs-tick{padding-left:20px;margin:0}
+.rs-job{margin-bottom:12px}
+.rs-job p{margin:0}
+.rs-job .rs-d{font-size:14px;color:var(--mute);white-space:nowrap}
+.rs-job ul{margin:4px 0 0;padding-left:20px}
+}
+</style>
+<article class="case" id="c-resume" aria-label="Resume">
+<div class="rs-bk"><a class="back" href="#home"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to portfolio</a></div>
+    <div class="rs-doc">
+      <h2>Sanil Apte</h2>
+      <p class="rs-ct">Fulshear, Texas · <a href="mailto:sanil.aapte@gmail.com">sanil.aapte@gmail.com</a> · <a href="https://linkedin.com/in/sanil-apte">linkedin.com/in/sanil-apte</a></p>
+      <h4>Summary</h4>
+      <p>High school student in the Houston area with leadership experience in robotics manufacturing, hands-on CNC and 3D-printing fabrication, app development, nonprofit technical work, and STEM content creation. AIME qualifier.</p>
+      <h4>Experience</h4>
+      <div id="rs-jobs"></div>
+      <h4>Projects</h4>
+      <ul class="rs-tick"><li><b>RoboRescue</b>, a free browser game that teaches kids ages 6–12 how robots work and how to stay safe in floods. Designed and tested every mission, with Claude as coding partner. Entered in the Congressional App Challenge, TX-22, October 2026.</li><li><b>ScrapMatch</b>, a free web app that finds which leftover piece of material a part fits on. Created it with help from Claude Code. December 2026.</li><li><b>CNC mist cooler mount</b>. Designed in Onshape, 3D printed and installed a clamp that holds a mist nozzle on the team’s router. More than 20 parts cut with it.</li><li><b>CNC cycle time</b>. Tuned spindle speed, feed rates and lead-in/lead-out on a Prospector v2 gear part, cutting it from 2 hours to under 1.</li></ul>
+      <h4>Leadership and community</h4>
+      <ul class="rs-tick"><li><b>Junior Varsity Tennis Team</b>, Jordan High School</li><li><b>Katy Director</b>, First Racquet (youth tennis nonprofit). Hosted a charity tournament, made the flyers and brought in sponsors.</li></ul>
+      <h4>Education</h4>
+      <p><b>Jordan High School</b>, General Studies. Coursework: AP Cybersecurity, AP Networking, AP Computer Science Principles, AP Statistics, AP Pure Calculus, AP Physics, AP Macroeconomics, AP Microeconomics, AP Psychology, AP US History, AP Human Geography, AP Language, AP Seminar.</p>
+      <p><b>ACT: 35 composite</b> (December 2026). Math 35, Science 36, English 35, Reading 36.</p>
+      <h4>Honors and awards</h4>
+      <p>NASA Texas Aerospace Scholars, Junior Experience, accepted 2026–27</p>
+      <p>AIME Qualifier (American Invitational Mathematics Examination), Mathematical Association of America</p>
+      <h4>Skills</h4>
+      <p>3D Printing · CNC Manufacturing · Manufacturing Techniques · Mechanical Integrity · Engineering · Robotics · Computer Repair · Video Editing · Team Coaching</p>
+    </div>
+</article>
+<script>
+{
+const $=id=>document.getElementById('rs-'+id);
+const J=[
+ ['Officer (Manufacturing Lead)','Golden Warriors Robotics (FRC), Fulshear, TX','Apr 2026 – Present',['Lead the team’s manufacturing effort, supporting robot build and fabrication work','Machine precision robot components on CNC machines from aluminum, polycarbonate, and SRPP','Prototype and produce custom parts with 3D printing']],
+ ['Manufacturing Deputy','Golden Warriors Robotics (FRC)','Aug 2025 – Apr 2026',['Supported the design-to-manufacture workflow for robot parts using CNC machining and 3D printing','Coordinated safe, efficient production processes']],
+ ['Mechanical Team Member','Golden Warriors Robotics (FRC)','Aug 2024 – May 2025',['Built and maintained FRC robot mechanisms by fabricating parts and assembling systems','Assisted with mechanical troubleshooting during practices and competitions']],
+ ['Founder','SheepRobotics (YouTube channel)','Nov 2025 – Present',['Create robotics education content for kids and teens covering motors, gears, sensors, CAD, and CNC/3D printing','Turn competition-team techniques into simple projects for students without access to large robotics programs; grew the channel to 22K+ subscribers']],
+ ['Computer Technician','Wired for Good (nonprofit)','Dec 2025 – Present',['Provide computer repair and technical support in a nonprofit setting']],
+ ['Tennis Coach','Fulshear, TX','Feb 2024 – Present',['Coach elementary and middle school students in summer tennis sessions, teaching footwork, strokes, and rules','Emphasize sportsmanship, confidence, and a fun, safe learning environment']]];
+$('jobs').innerHTML=J.map(j=>`<div class="rs-job"><p><b>${j[0]}</b>, ${j[1]}</p><p class="rs-d">${j[2]}</p><ul>${j[3].map(b=>`<li>${b}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+<style>
+.ct{background:var(--dk);color:var(--dkt)}
+.cg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:end}
+.ct h2{font-size:clamp(54px,9vw,124px);line-height:.92;letter-spacing:-.025em;color:#fff}
+.ct p{color:color-mix(in srgb,var(--dkt) 76%,transparent);font-size:19px;margin:22px 0 0;max-width:46ch}
+.ct .btns{margin-top:30px}
+.ct .btn{border-color:color-mix(in srgb,var(--dkt) 45%,transparent);color:var(--dkt)}
+.ct .btn.pri{border-color:#ff6a33;background:#ff6a33;color:#111}
+.ls{list-style:none;margin:0;padding:0}
+.ls li{border-top:1px solid color-mix(in srgb,var(--dkt) 20%,transparent)}
+.ls li:last-child{border-bottom:1px solid color-mix(in srgb,var(--dkt) 20%,transparent)}
+.ls a{display:flex;align-items:center;min-height:62px;color:#fff;text-decoration:none;font:600 24px "Barlow Condensed",Barlow,sans-serif}
+.ls .br{width:28px;height:28px;flex:none;margin-right:16px}
+.ls .lu.br{stroke-width:1.7}
+.ls .up{margin-left:auto;opacity:.55;transition:transform .25s,opacity .25s}
+.ls a:hover{color:#ff8a5c}.ls a:hover .up{transform:translate(4px,-4px);opacity:1}
+.me2{appearance:none;border:0;background:none;padding:0;margin-top:clamp(44px,6vw,84px);font:14px Barlow,sans-serif;color:color-mix(in srgb,var(--dkt) 58%,transparent)}
+@media(max-width:760px){.cg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band ct" id="contact">
+  <div class="wrap">
+    <div class="cg"><div>
+    <h2>Want to talk?</h2>
+    <p>I'm happy to talk about manufacturing, robotics, space or teaching. Email me at sanil.aapte@gmail.com.</p>
+    <div class="btns"><a class="btn pri" href="mailto:sanil.aapte@gmail.com"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Let's talk</a><button type="button" class="btn" id="copy"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy my email</span></button></div>
+    </div>
+    <ul class="ls"><li><a href="https://linkedin.com/in/sanil-apte"><svg class="br" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M2 2h20v20H2z"/><path fill="#0a66c2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn<svg class="lu up" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></li><li><a href="https://www.youtube.com/@SheepRobotics"><svg class="br" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M8 7h9v10H8z"/><path fill="#f00" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube<svg class="lu up" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></li><li><a href="#resume"><svg class="lu br" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Resume<svg class="lu up" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></li><li><a href="https://cad.onshape.com/documents/2495c6846b57bb42c7925884/w/e667772c9ddb159224cef887/e/fd4507debb63b56a5632effd"><svg class="br" viewBox="0 0 24 28" aria-hidden="true"><path fill="#64BC4F" d="M11.9336 22.5332L17.415 19.2666L17.4482 24.5332L12.0664 27.7002L0 20.7998V15.7334L11.9336 22.5332ZM23.9668 6.9668V20.7002L19.3535 23.4336V9.7334L13.7715 6.4668L18.4512 3.7666L23.9668 6.9668ZM16.5459 2.66699L4.41211 9.83301V16L0 13.4336V6.93359L11.9336 0L16.5459 2.66699Z"/><path fill="#666666" d="M11.8994 18.0669L14.2393 16.6997V18.9663L11.9336 20.3335L6.35059 17.1001V14.8335L11.8994 18.0669ZM17.4482 10.8003V17.0669L15.4092 18.2329L15.4434 11.9995L13.1035 10.6333L15.1416 9.46631L17.4482 10.8003ZM13.9385 8.76709L8.38965 12.0005V14.6333L6.35059 13.4663V10.8003L11.9336 7.53369L13.9385 8.76709Z"/></svg>Onshape CAD<svg class="lu up" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a></li></ul>
+    </div>
+    <p class="me2">Sanil Apte, 2026</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const P=[
+ {pics:[['rr-title.webp','Title screen'],['rr-home.jpg','Home base'],['rr-build.jpg','Build a Rescue Bot']],rest:0,lab:'Web game · Congressional App Challenge, TX-22',t:'RoboRescue',b:'A free browser game that teaches kids ages 6–12 how robots work and how to stay safe in floods. Players build a Rescue Bot from animal-inspired parts and test it on real Texas flood missions. I designed and tested every mission, with Claude as my coding partner.',go:'<a href="#roborescue">Read the case study</a><a href="https://sanilsharpsheep.github.io/roborescue/#/">Play it</a><a href="https://www.youtube.com/watch?v=QRjctLyhc9c">Watch the video</a>'},
+ {pics:[['sm-title.jpg','First page'],['sm-2.jpg','The best piece, with the part turned'],['sm-3d.jpg','The piece in 3D']],rest:0,lab:'Web app · For the machine shop',t:'ScrapMatch',b:'A free app that finds which leftover piece of material a part fits on, which bin it’s in, and why. It can also leave room for the cutter and clamps. I created it with help from Claude Code.',go:'<a href="#scrapmatch">Read the case study</a><a href="https://sanilsharpsheep.github.io/scrapmatch/">Try it</a>'},
+ {img:'cnc',alt:'Illustration of an end mill cutting a gear from aluminum plate',lab:'CNC machining · Process improvement',t:'Making our CNC router production-ready',b:'Tuned spindle speed, feed rates and lead-in/lead-out on a Prospector v2 gear part, cutting it from 2 hours to under 1. Then ran offseason tests that fixed our Z-zero and set baseline feeds and speeds.',go:'<a href="#cnc-router">Read the case study</a>'},
+ {img:'photo-mist-card.jpg',alt:'Photo of the 3D-printed mist cooler mount on the router',lab:'CAD design · Onshape',t:'CNC mist cooler mount',b:'A clamp that holds a mist nozzle on our router. It replaced spraying alcohol by hand while the machine cut aluminum, so it’s safer for people and cools the whole time.',go:'<a href="#mist-cooler">Read the case study</a><button type="button" id="see3">See it in 3D</button>'}];
+const pics=p=>`<div class="strip">${p.pics.map(([f,c])=>`<div><img src="${f}" alt="${p.t}: ${c}"></div>`).join('')}</div><div class="dots">${p.pics.map(([f,c])=>`<button type="button" aria-label="Show ${c}"></button>`).join('')}</div>`;
+const pic=(n,a)=>`<img src="${n.includes('.')?n:`p-${n}.webp`}" width="1120" height="700" loading="lazy" alt="${a}">`;
+$('pg').innerHTML=P.map(p=>`<article class="pc"><div class="im"${p.pics?` data-rest="${p.rest}"`:''}>${p.pics?pics(p):pic(p.img,p.alt)}</div><div class="tx"><span class="lab">${p.lab}</span><h3>${p.t}</h3><p>${p.b}</p><div class="go">${p.go}</div></div></article>`).join('');
+/* swipe on touch, slide the mouse across on a computer, or use the bars */
+document.querySelectorAll('.im[data-rest]').forEach(im=>{
+  const st=im.querySelector('.strip'),bs=[...im.querySelectorAll('.dots button')],rest=+im.dataset.rest,n=bs.length;
+  const mark=i=>bs.forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  const go=i=>{at=i;touched=false;st.scrollLeft=i*st.clientWidth;mark(i)};
+  let at=rest,touched=false;
+  st.addEventListener('touchstart',()=>{touched=true},{passive:true});st.addEventListener('keydown',()=>{touched=true});
+  st.addEventListener('scroll',()=>{if(st.clientWidth&&touched){at=Math.round(st.scrollLeft/st.clientWidth);mark(at)}},{passive:true});
+  bs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+  im.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=im.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left)/r.width*n)));if(i!==at){at=i;go(i)}});
+  im.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){at=rest;go(rest)}});
+  new ResizeObserver(()=>go(at)).observe(im);go(rest)});
+
+const G1=[
+ ['p-sheep.jpg','SheepRobotics logo: a cartoon robot sheep','SheepRobotics','My YouTube channel teaches kids and teens motors, gears, sensors, CAD and CNC. 22K+ subscribers since Nov 2025.'],
+ ['p-machinists.jpg','Illustration of three student machinists around a small CNC router','Training our team','Trained three CNC machinists, helped run CAD training for 35+ new members and shop training for 45+, and designed Manufacturing Star of the Month to keep operators motivated.'],
+ ['p-coaching.jpg','Illustration of a coach at a whiteboard teaching four younger students','Coaching younger builders','I coach a middle school robotics team, make learning materials for them, and host hands-on robotics camps for kids.']];
+const G2=[
+ ['p-racquet-blue.jpg','Render of a blue Babolat tennis racquet and a ball','First Racquet','Director for Katy at this youth-led Houston nonprofit. It collects tennis gear for young players in Angola and runs charity tournaments, including to fund sports wheelchairs for wheelchair tennis. On November 15, 2026, I hosted a charity tournament with Slice N Dice Tennis near Lamar Consolidated High School, made the flyers and brought in sponsors. I also donated racquets and gear. <a href="https://firstracquet.org/first-racquet-charity-and-slice-n-dice-tennis-host-successful-charity-match-play-event/">Read about the tournament</a> or <a href="https://firstracquet.org/regional-officers/#:~:text=Sanil%20Apte">see my profile</a>.'],
+ ['p-badge-logo.jpg','Render of a volunteer badge with the FRC REBUILT logo and the words field resetter','FRC volunteer','Field resetter at 2–3 competitions each season in 2024–25 and 2025–26, including Manor, Tomball, Houston and the state championship. Also field teardown, scouting and a summer robotics camp.'],
+ ['p-sewa-logo.jpg','Render of a food drive box with the SEWA logo, full of cans','SEWA food drive and community','At SEWA food drives in 2024–25 and 2025–26, I served up to 100 people experiencing homelessness and donated food too. I’ve also done computer repair at Wired for Good, supported foster kids and volunteered at an animal farm.']];
+const card=g=>`<article class="pc"><div class="im">${pic(g[0],g[1])}</div><div class="tx"><h3>${g[2]}</h3><p>${g[3]}</p></div></article>`;
+$('gc1').innerHTML=G1.map(card).join('');
+$('gc2').innerHTML=G2.map(card).join('');
+
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget.querySelector('span');try{await navigator.clipboard.writeText('sanil.aapte@gmail.com');b.textContent='Copied!'}catch(x){b.textContent='sanil.aapte@gmail.com'}setTimeout(()=>{b.textContent='Copy my email'},2500)});
+
+
+/* scroll line under the menu */
+const bar=$('bar');
+const sc=()=>{const h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform=`scaleX(${m>0?Math.min(1,h.scrollTop/m):0})`};
+addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
+
+/* case studies, design steps and resume live on this page: #roborescue, #scrapmatch, #mist-cooler, #cnc-router, #design-steps, #resume.
+   A link to a section inside one of them (like #cnc-data) opens that view and scrolls to the section. */
+const VIEW={'#roborescue':['rr','RoboRescue'],'#scrapmatch':['scrap','ScrapMatch'],'#mist-cooler':['mist','CNC mist cooler mount'],'#cnc-router':['cnc','CNC router case study'],'#design-steps':['steps','Mist cooler design steps'],'#resume':['resume','Resume']};
+const route=first=>{const h=document.documentElement,B=document.body.classList,was=[...B].find(c=>c.startsWith('in-'));
+  const t=location.hash.length>1&&document.getElementById(location.hash.slice(1)),sec=!VIEW[location.hash]&&t&&t.closest('.case');
+  const v=VIEW[location.hash]||(sec&&Object.values(VIEW).find(x=>'c-'+x[0]===sec.id));
+  if(was)B.remove(was);h.style.scrollBehavior='auto';
+  if(v){B.add('in-'+v[0]);sec?t.scrollIntoView():scrollTo(0,0)}else if(was||first){t?t.scrollIntoView():was&&scrollTo(0,0);dispatchEvent(new Event('resize'))}
+  h.style.scrollBehavior='';
+  document.title=v?v[1]+' | Sanil Apte':'Sanil Apte Portfolio';here()};
+addEventListener('hashchange',()=>route());
+
+/* menu shows where you are */
+const nl=[...document.querySelectorAll('.nav a')],secs=nl.map(a=>document.querySelector(a.hash));
+let here=()=>{if(document.body.className.includes('in-')){const p=document.body.classList.contains('in-resume')?-1:1;nl.forEach((a,i)=>i===p?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));return}const h=document.documentElement;let k=-1;secs.forEach((x,i)=>{if(x.getBoundingClientRect().top<innerHeight*.35)k=i});if(h.scrollHeight-h.clientHeight-h.scrollTop<4)k=secs.length-1;nl.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',here,{passive:true});route(true);here();
+
+/* 3D viewer (three.js). mist-mount.json holds the two halves of the clamp in mm: 16-bit points and triangle numbers.
+   Without WebGL the still picture stays and the buttons stay hidden. */
+(()=>{
+  const v3=$('v3'),stage=$('stage'),d3=$('d3'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let begun=false,ready=false;
+  const open=()=>{if(d3.open)return;d3.showModal();if(!begun){begun=true;load()}else if(ready){zoom=1;fit()}};
+  $('x3').addEventListener('click',()=>d3.close());
+  d3.addEventListener('click',e=>{if(e.target===d3)d3.close()});
+  $('see3').addEventListener('click',open);document.querySelector('[data-see3]').addEventListener('click',open);
+  const shot=document.querySelector('#pg img[src="photo-mist-card.jpg"]');shot.classList.add('o3');shot.addEventListener('click',open);
+  const VIEWS={Angle:[-45,28],Front:[0,0],Back:[180,0],Side:[90,0],Top:[0,89.9]};
+  const vb=$('vb');vb.innerHTML=Object.keys(VIEWS).map(k=>`<button type="button" data-v="${k}" aria-pressed="${k==='Angle'}">${k}</button>`).join('')+`<button type="button" id="apart" aria-pressed="false">Take apart</button>`;
+  let a=-45,el=28,zoom=1,gap=0,raf=0,draw=()=>{},fit=()=>{};
+  const load=async()=>{
+  let T,data;
+  try{[T,data]=await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js'),fetch('mist-mount.json').then(r=>{if(!r.ok)throw 0;return r.json()})])}catch(e){return}
+  let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+  const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,1,1200),C=new T.Vector3(0,18.4,34.8);
+  R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+  /* studio: a dark room with glowing soft boxes, baked into reflections */
+  const room=new T.Scene();room.background=new T.Color(0x23262a);
+  for(const [x,y,z,w,h,k] of [[-6,-5,9,9,7,7],[8,2,4,2,9,9],[-9,4,2,2,8,5],[0,9,5,10,2.5,4],[3,-9,-1,7,2,1.6]]){const b=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(k,k,k),side:T.DoubleSide}));b.position.set(x,y,z);b.lookAt(0,0,0);room.add(b)}
+  const pm=new T.PMREMGenerator(R);scene.environment=pm.fromScene(room,.03).texture;scene.environmentIntensity=1.25;pm.dispose();
+  const key=new T.DirectionalLight(0xffffff,2.1),rim=new T.DirectionalLight(0xffe2d0,.7);scene.add(key,rim,key.target,rim.target);key.target.position.copy(C);rim.target.position.copy(C);
+  const bytes=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer;
+  const part=d=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(Float32Array.from(new Int16Array(bytes(d.v)),n=>n/data.scale),3));g.setIndex(new T.BufferAttribute(new Uint16Array(bytes(d.f)),1));g.computeVertexNormals();
+    const o=new T.Group();o.add(new T.Mesh(g,new T.MeshPhysicalMaterial({color:0x464b52,roughness:.42,metalness:.15,clearcoat:.35,clearcoatRoughness:.3,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})),new T.LineSegments(new T.EdgesGeometry(g,24),new T.LineBasicMaterial({color:0x0c0d0e})));scene.add(o);return o};
+  const front=part(data.front);part(data.back);
+  /* cap screws, 5 mm shank: one per clamp tab (upper hole) as on the real mount, two on the holder */
+  const steel=new T.MeshStandardMaterial({color:0xc9ccd1,metalness:1,roughness:.22}),dark=new T.MeshStandardMaterial({color:0x15171a,roughness:.6});
+  const bolts=[[-58.46,29.73],[58.46,29.73],[30.15,64.3,64.3],[30.15,36.05,64.3]].map(([x,z,y=-4.7])=>{const g=new T.Group();
+    const add=(geo,m,at)=>{const o=new T.Mesh(geo,m);o.position.y=at;g.add(o)};
+    add(new T.CylinderGeometry(4.1,4.1,4.4,40),steel,-2.2);add(new T.CylinderGeometry(2.1,2.1,.3,6),dark,-4.35);add(new T.CylinderGeometry(2.45,2.45,13,28),steel,6.5);
+    g.position.set(x,y,z);g.userData=y;scene.add(g);return g});
+  draw=()=>{const t=a*Math.PI/180,e=el*Math.PI/180,s=Math.sin,c=Math.cos,dir=new T.Vector3(s(t)*c(e),-c(t)*c(e),s(e)),up=new T.Vector3(-s(e)*s(t),s(e)*c(t),c(e)),right=new T.Vector3(c(t),s(t),0);
+    front.position.y=-gap*34;bolts.forEach((b,i)=>{b.position.y=b.userData-gap*(i<2?54:24)});
+    const at=C.clone();at.y-=gap*17;
+    const w=stage.clientWidth||1,h=stage.clientHeight||1,grow=1+.34*gap+.13*Math.abs(s(e))**4,hw=Math.max(76.8,64*w/h)*grow/zoom;
+    cam.left=-hw;cam.right=hw;cam.top=hw*h/w;cam.bottom=-cam.top;cam.updateProjectionMatrix();
+    cam.up.copy(up);cam.position.copy(at).addScaledVector(dir,500);cam.lookAt(at);
+    key.position.copy(at).addScaledVector(dir,120).addScaledVector(up,190).addScaledVector(right,-150);
+    rim.position.copy(at).addScaledVector(dir,80).addScaledVector(up,40).addScaledVector(right,220);
+    stage.style.setProperty('--sh',Math.max(0,Math.min(1,(el-6)/14,(56-el)/16))*(1-gap));
+    R.render(scene,cam)};
+  fit=()=>{R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(stage.clientWidth,stage.clientHeight,false);draw()};
+  const mark=k=>vb.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));
+  let goal={};const stop=()=>{cancelAnimationFrame(raf);raf=0;goal={}};
+  const move=(to,ms)=>{const f={a,el,gap,zoom},g={...f,...goal,...to},t0=performance.now();stop();goal=g;const step=t=>{const k=calm?1:Math.max(0,Math.min(1,(t-t0)/ms)),q=1-(1-k)**3,m=n=>f[n]+(g[n]-f[n])*q;a=m('a');el=m('el');gap=m('gap');zoom=m('zoom');draw();if(k<1)raf=requestAnimationFrame(step);else goal={}};raf=requestAnimationFrame(step)};
+  vb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.id==='apart'){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Put together':'Take apart';move({gap:on?1:0},650)}
+    else{const [A,L]=VIEWS[b.dataset.v],turn=((A-a)%360+540)%360-180;mark(b.dataset.v);move({a:a+turn,el:L,zoom:1},650)}});
+  const pts=new Map();let vx=0,last=0;
+  stage.addEventListener('pointerdown',e=>{stop();gap=$('apart').getAttribute('aria-pressed')==='true'?1:0;mark();vx=0;pts.set(e.pointerId,[e.clientX,e.clientY]);stage.setPointerCapture(e.pointerId)});
+  stage.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const q=[e.clientX,e.clientY];
+    if(pts.size===2&&d3.open){const o=[...pts].find(([i])=>i!==e.pointerId)[1],D=z=>Math.hypot(z[0]-o[0],z[1]-o[1]);zoom=Math.max(.6,Math.min(6,zoom*D(q)/Math.max(1,D(p))))}
+    else{const k=.45;vx=(q[0]-p[0])*k;a-=vx;el=Math.max(-89.9,Math.min(89.9,el+(q[1]-p[1])*k));last=performance.now()}
+    pts.set(e.pointerId,q);draw()});
+  const up=e=>{if(!pts.delete(e.pointerId))return;if(!calm&&!pts.size&&performance.now()-last<60&&Math.abs(vx)>1)move({a:a-Math.max(-60,Math.min(60,vx*7))},800)};
+  stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+  stage.addEventListener('wheel',e=>{if(!d3.open)return;e.preventDefault();stop();zoom=Math.max(.6,Math.min(6,zoom*Math.exp(-e.deltaY*.0015)));draw()},{passive:false});
+  stage.addEventListener('keydown',e=>{const d={ArrowRight:[-10,0],ArrowLeft:[10,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(d){e.preventDefault();stop();mark();a+=d[0];el=Math.max(-89.9,Math.min(89.9,el+d[1]));draw()}else if(d3.open&&(e.key==='+'||e.key==='='||e.key==='-')){zoom=Math.max(.6,Math.min(6,zoom*(e.key==='-'?.85:1.18)));draw()}});
+  new ResizeObserver(()=>fit()).observe(stage);
+  R.domElement.setAttribute('aria-hidden','true');stage.append(R.domElement);fit();stage.querySelector('img').style.opacity=0;
+  stage.tabIndex=0;stage.setAttribute('role','application');stage.setAttribute('aria-label','3D model of the mist cooler mount. Use the arrow keys to turn it.');
+  v3.classList.remove('off');ready=true;fit();stage.focus();
+  if(!calm&&!pts.size)move({a:a+360},1700);
+  };
+})();
+
+/* CAD practice: two of my designs as 3D models (three.js). cad-*.json hold the parts exported from Onshape: 16-bit points,
+   8-bit normals, triangle numbers and where each piece sits. The still pictures stay if WebGL is missing. */
+(()=>{
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,big=$('cadd'),D2=Math.PI/180;
+  const SET={drone:{a:-32,el:32,r:.76,k:[0,0,1.7],grow:1.12},arm:{a:-38,el:16,r:.88,k:[1.15,.85,.55],grow:1.5}};
+  const start=async fig=>{
+    const o=SET[fig.dataset.cad],st=fig.querySelector('.cads'),view=fig.querySelector('.cadv'),[ap,bg]=fig.querySelectorAll('.cadb button');
+    let T,d,R;
+    try{[T,d]=await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js'),fetch(`cad-${fig.dataset.cad}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})]);R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+    const scene=new T.Scene(),cam=new T.PerspectiveCamera(26,4/3,10,6000),[lo,hi]=d.box.map(b=>new T.Vector3(...b)),mid=lo.clone().add(hi).multiplyScalar(.5),rad=hi.distanceTo(lo)/2;
+    R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.8;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+    const room=new T.Scene();room.background=new T.Color(0x6d6c6a);
+    for(const [x,y,z,w,h,k] of [[-6,-6,8,8,6,5],[8,2,5,2,9,6],[-9,4,3,2,8,4],[0,2,10,9,6,4]]){const b=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(k,k,k),side:T.DoubleSide}));b.position.set(x,y,z);b.lookAt(0,0,0);room.add(b)}
+    const pm=new T.PMREMGenerator(R);scene.environment=pm.fromScene(room,.04).texture;scene.environmentIntensity=.62;pm.dispose();
+    const sun=new T.DirectionalLight(0xffffff,2.1);sun.position.copy(mid).add(new T.Vector3(-.75,-.7,1.9).multiplyScalar(rad*2));sun.target.position.copy(mid);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-.0004;sun.shadow.normalBias=.4;
+    const c=sun.shadow.camera;c.left=c.bottom=-rad*2;c.right=c.top=rad*2;c.near=1;c.far=rad*9;scene.add(sun,sun.target);
+    const floor=new T.Mesh(new T.PlaneGeometry(rad*9,rad*9),new T.ShadowMaterial({opacity:.26}));floor.position.set(mid.x,mid.y,lo.z-.2);floor.receiveShadow=true;scene.add(floor);
+    const bytes=b=>Uint8Array.from(atob(b),q=>q.charCodeAt(0)).buffer,line=new T.LineBasicMaterial({color:0x17191b,transparent:true,opacity:.5});
+    /* carbon fiber: a 2x2 twill weave drawn once, laid flat on the top and bottom faces; cut edges stay plain black */
+    const weave=()=>{const N=256,q=N/4,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');
+      for(let i=0;i<4;i++)for(let j=0;j<4;j++){const up=((i-j+4)%4)<2,g=up?x.createLinearGradient(i*q,0,i*q+q,0):x.createLinearGradient(0,j*q,0,j*q+q),[a,b]=up?['#15171a','#565b61']:['#0b0c0e','#2b2e32'];
+        g.addColorStop(0,a);g.addColorStop(.5,b);g.addColorStop(1,a);x.fillStyle=g;x.fillRect(i*q,j*q,q,q);x.fillStyle='rgb(0 0 0/.22)';for(let k=4;k<q;k+=8)up?x.fillRect(i*q+k,j*q,1.5,q):x.fillRect(i*q,j*q+k,q,1.5)}
+      const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();return t};
+    const carbon=g=>{const P=g.attributes.position,N=g.attributes.normal,u=new Float32Array(P.count*2);for(let i=0;i<P.count;i++)if(Math.abs(N.getZ(i))>.5){u[2*i]=P.getX(i)/12;u[2*i+1]=P.getY(i)/12}g.setAttribute('uv',new T.BufferAttribute(u,2));
+      return new T.MeshPhysicalMaterial({map:weave(),metalness:.25,roughness:.42,clearcoat:.8,clearcoatRoughness:.18,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})};
+    const geo=d.parts.map(p=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(Float32Array.from(new Int16Array(bytes(p.v)),n=>n/d.scale),3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(bytes(p.m)),3,true));g.setIndex(new T.BufferAttribute(new Uint16Array(bytes(p.f)),1));g.computeBoundingBox();
+      const metal=/screw|nut|washer|horn|Standoff/.test(p.n);
+      return{g,e:new T.EdgesGeometry(g,28),m:p.mat==='carbon'?carbon(g):new T.MeshPhysicalMaterial({color:new T.Color().setRGB(...p.c,T.SRGBColorSpace).offsetHSL(0,.06,-.05),metalness:metal?.85:.02,roughness:metal?.32:.5,clearcoat:metal?0:.25,clearcoatRoughness:.4,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),small:/screw|nut|washer/.test(p.n)}});
+    const pcs=d.at.map(([i,...m])=>{const q=geo[i],g=new T.Group(),me=new T.Mesh(q.g,q.m);me.castShadow=me.receiveShadow=true;const x=new T.Group();x.add(me);if(!q.small)x.add(new T.LineSegments(q.e,line));
+      x.matrixAutoUpdate=false;x.matrix.set(...m,0,0,0,1);g.add(x);scene.add(g);
+      const at=q.g.boundingBox.getCenter(new T.Vector3()).applyMatrix4(x.matrix).sub(mid);g.userData=new T.Vector3(at.x*o.k[0],at.y*o.k[1],at.z*o.k[2]);return g});
+    const jo={};(d.joints||[]).forEach(k=>{const o=new T.Group(),n=new T.Group();o.position.set(...k.p);n.position.set(...k.p).negate();o.add(n);(k.up?jo[k.up].n:scene).add(o);jo[k.id]={o,n,ax:new T.Vector3(...k.ax),home:k.home,v:k.home}});
+    const sl=[...view.querySelectorAll('.cadj input')],set=(id,v)=>{const k=jo[id];k.v=v;k.o.quaternion.setFromAxisAngle(k.ax,(v-k.home)*D2);if(id==='finger')set('free',v);const r=sl.find(q=>q.dataset.j===id);if(r){r.value=v;r.previousElementSibling.textContent=Math.round(v)+'°'}};
+    /* sample points of the bigger pieces, so the view can back up when the arm reaches out */
+    const reach=[];if(d.joints)pcs.forEach((g,i)=>{const k=jo[d.on[i]];if(k)k.n.add(g);const q=geo[d.at[i][0]],P=q.g.attributes.position;if(!q.small)for(let v=0,s=Math.ceil(P.count/50);v<P.count;v+=s)reach.push([new T.Vector3().fromBufferAttribute(P,v).applyMatrix4(g.children[0].matrix),k])});
+    const look=mid.clone(),at=new T.Vector3();
+    const low=Math.min(...pcs.map(g=>g.userData.z));
+    let a=o.a,el=o.el,zoom=1,gap=0,raf=0,goal={},back=null;const rest=k=>{if(back)for(const id in back)set(id,back[id]+(jo[id].home-back[id])*k);if(k===1)back=null};
+    const size=(e,asp)=>{if(!reach.length)return rad*o.r;scene.updateMatrixWorld();let z=0,w=0;for(const [p,k] of reach){at.copy(p);if(k)at.applyMatrix4(k.n.matrixWorld);z=Math.max(z,at.z);w=Math.max(w,Math.hypot(at.x,at.y))}look.set(0,0,z/2);return Math.max(1.1*(z/2*Math.cos(e)+w*Math.abs(Math.sin(e))),1.15*w/Math.max(1,asp))};
+    const draw=()=>{const w=st.clientWidth||4,h=st.clientHeight||3,t=a*D2,e=el*D2,asp=w/h,n=size(e,asp)*(1+(o.grow-1)*gap)/zoom/Math.sin(13*D2)/Math.min(1,asp*(reach.length?.98:.75));
+      pcs.forEach(g=>g.position.copy(g.userData).multiplyScalar(gap));floor.position.z=lo.z-.2+low*gap;floor.material.opacity=.26*Math.max(0,Math.min(1,el/10));floor.visible=el>0;
+      cam.aspect=asp;cam.position.set(look.x+Math.sin(t)*Math.cos(e)*n,look.y-Math.cos(t)*Math.cos(e)*n,look.z+Math.sin(e)*n);cam.up.set(0,0,1);cam.lookAt(look);cam.setViewOffset(w,h,0,h*.03,w,h);R.render(scene,cam)};
+    const fit=()=>{R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(st.clientWidth,st.clientHeight,false);draw()};
+    const stop=()=>{cancelAnimationFrame(raf);raf=0;if(goal.gap!==undefined)gap=goal.gap;rest(1);goal={}};
+    const move=(to,ms)=>{const f={a,el,gap,zoom},g={...f,...goal,...to},t0=performance.now();cancelAnimationFrame(raf);goal=g;const step=t=>{const k=calm?1:Math.max(0,Math.min(1,(t-t0)/ms)),q=1-(1-k)**3,m=n=>f[n]+(g[n]-f[n])*q;a=m('a');el=m('el');gap=m('gap');zoom=m('zoom');rest(q);draw();if(k<1)raf=requestAnimationFrame(step);else goal={}};raf=requestAnimationFrame(step)};
+    const tilt=v=>Math.max(-20,Math.min(88,v)),near=v=>Math.max(.6,Math.min(6,v)),pts=new Map();let vx=0,last=0;
+    st.addEventListener('pointerdown',e=>{stop();vx=0;pts.set(e.pointerId,[e.clientX,e.clientY]);st.setPointerCapture(e.pointerId)});
+    st.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const q=[e.clientX,e.clientY];
+      if(pts.size===2&&big.open){const z=[...pts].find(([i])=>i!==e.pointerId)[1],L=u=>Math.hypot(u[0]-z[0],u[1]-z[1]);zoom=near(zoom*L(q)/Math.max(1,L(p)))}
+      else{vx=(q[0]-p[0])*.45;a-=vx;if(e.pointerType==='mouse'||big.open)el=tilt(el+(q[1]-p[1])*.4);last=performance.now()}
+      pts.set(e.pointerId,q);draw()});
+    const up=e=>{if(!pts.delete(e.pointerId))return;if(!calm&&!pts.size&&performance.now()-last<60&&Math.abs(vx)>1)move({a:a-Math.max(-60,Math.min(60,vx*7))},800)};
+    st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+    st.addEventListener('wheel',e=>{if(!big.open)return;e.preventDefault();stop();zoom=near(zoom*Math.exp(-e.deltaY*.0015));draw()},{passive:false});
+    st.addEventListener('keydown',e=>{const k={ArrowRight:[-10,0],ArrowLeft:[10,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(k){e.preventDefault();stop();a+=k[0];el=tilt(el+k[1]);draw()}else if(big.open&&'+=-'.includes(e.key)){stop();zoom=near(zoom*(e.key==='-'?.85:1.18));draw()}});
+    ap.addEventListener('click',()=>{const on=ap.getAttribute('aria-pressed')!=='true';ap.setAttribute('aria-pressed',on);ap.textContent=on?'Put together':'Take apart';back=null;if(on&&sl.length)back=Object.fromEntries(['base','shoulder','elbow','finger'].map(i=>[i,jo[i].v]));move({gap:on?1:0},750)});
+    /* leaning far forward with the elbow folded would push the gripper into the base, so the other joint makes room */
+    const most=s=>s<60?130:s<75?130-(s-60)*4:70-(s-75)*2.1,lean=e=>e>=130?60:e>70?60+(130-e)/4:Math.min(90,75+(70-e)/2.1);
+    sl.forEach(r=>r.addEventListener('input',()=>{back=null;const id=r.dataset.j,v=+r.value;set(id,v);
+      if(id==='shoulder'&&jo.elbow.v>most(v))set('elbow',most(v));if(id==='elbow'&&jo.shoulder.v>lean(v))set('shoulder',lean(v));
+      if(ap.getAttribute('aria-pressed')==='true'){ap.setAttribute('aria-pressed',false);ap.textContent='Take apart';move({gap:0},600)}else if(!raf||!Object.keys(goal).length)draw()}));
+    const label=()=>{bg.textContent=big.open?'Close':'Make bigger'};
+    bg.addEventListener('click',()=>{if(big.open)return big.close();fig.style.minHeight=fig.offsetHeight+'px';big.append(view);big.showModal();label();fit();bg.focus()});
+    big.addEventListener('close',()=>{if(!big.contains(view))return;fig.prepend(view);fig.style.minHeight='';zoom=1;label();fit();bg.focus()});
+    new ResizeObserver(fit).observe(st);
+    const name=fig.querySelector('h4').textContent;R.domElement.setAttribute('aria-hidden','true');st.append(R.domElement);fit();st.querySelector('img').style.visibility='hidden';
+    st.tabIndex=0;st.setAttribute('role','application');st.setAttribute('aria-label',`3D model: ${name}. Use the arrow keys to turn it.`);fig.classList.remove('off');
+    if(!calm){a=o.a-110;draw();move({a:o.a},2200)}
+  };
+  big.addEventListener('click',e=>{if(e.target===big)big.close()});
+  const see=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){see.unobserve(e.target);start(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('[data-cad]').forEach(f=>see.observe(f));
+})();
+
+}
+</script>
+</body>
+</html>
